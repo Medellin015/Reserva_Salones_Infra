@@ -10,7 +10,7 @@
    datos en "ocupado", son los de la última lectura buena del mismo día. */
 window.DISPONIBILIDAD = {
  "verificado": "2026-11-30",
- "actualizado": "2026-11-30T16:11:39-05:00",
+ "actualizado": "2026-11-30T16:13:52-05:00",
  "avisado": null,
  "dias": [
   "2026-11-30",
@@ -501,6 +501,14 @@ window.DISPONIBILIDAD = {
     ]
    ],
    "2026-12-01": [
+    [
+     "08:00",
+     "09:00",
+     {
+      "t": "Contratos TPD e Inventario · Cecilia Maria Henao Urrego",
+      "l": "Sala 3"
+     }
+    ],
     [
      "10:30",
      "11:30",
