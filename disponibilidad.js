@@ -10,7 +10,7 @@
    datos en "ocupado", son los de la última lectura buena del mismo día. */
 window.DISPONIBILIDAD = {
  "verificado": "2026-11-30",
- "actualizado": "2026-11-30T08:53:32-05:00",
+ "actualizado": "2026-11-30T09:12:07-05:00",
  "avisado": null,
  "dias": [
   "2026-11-30",
@@ -490,14 +490,6 @@ window.DISPONIBILIDAD = {
      "10:00",
      {
       "t": "Comité Financiero Comunicaciones DAP · Mateo Rincón Morales",
-      "l": "Sala 3"
-     }
-    ],
-    [
-     "10:00",
-     "12:00",
-     {
-      "t": "Comité de Investigaciones  · Luis Augusto Hurtado Carvajal",
       "l": "Sala 3"
      }
     ],
