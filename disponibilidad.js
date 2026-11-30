@@ -10,7 +10,7 @@
    datos en "ocupado", son los de la última lectura buena del mismo día. */
 window.DISPONIBILIDAD = {
  "verificado": "2026-11-30",
- "actualizado": "2026-11-30T09:24:25-05:00",
+ "actualizado": "2026-11-30T09:26:38-05:00",
  "avisado": null,
  "dias": [
   "2026-11-30",
@@ -498,6 +498,14 @@ window.DISPONIBILIDAD = {
      "10:00",
      {
       "t": "Comité Financiero Comunicaciones DAP · Mateo Rincón Morales",
+      "l": "Sala 3"
+     }
+    ],
+    [
+     "10:30",
+     "11:30",
+     {
+      "t": "PQRS alivio tributario  · Natalia Muñoz",
       "l": "Sala 3"
      }
     ],
