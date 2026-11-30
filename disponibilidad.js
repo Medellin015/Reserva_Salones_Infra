@@ -10,7 +10,7 @@
    datos en "ocupado", son los de la última lectura buena del mismo día. */
 window.DISPONIBILIDAD = {
  "verificado": "2026-11-30",
- "actualizado": "2026-11-30T09:12:07-05:00",
+ "actualizado": "2026-11-30T09:24:25-05:00",
  "avisado": null,
  "dias": [
   "2026-11-30",
@@ -71,6 +71,14 @@ window.DISPONIBILIDAD = {
       "t": "Reserva · Jorge Iván Jaramillo López",
       "l": "Salas 1 y 2",
       "k": "i"
+     }
+    ],
+    [
+     "11:00",
+     "12:00",
+     {
+      "t": "Grupo Primario · Pamela",
+      "l": "Sala 1"
      }
     ],
     [
@@ -504,6 +512,14 @@ window.DISPONIBILIDAD = {
    ],
    "2026-12-02": [
     [
+     "08:00",
+     "10:30",
+     {
+      "t": "Comite de seguimiento a contrato · Assiel Tobias Pérez Romo",
+      "l": "Sala 3"
+     }
+    ],
+    [
      "14:00",
      "17:30",
      {
@@ -531,9 +547,26 @@ window.DISPONIBILIDAD = {
      }
     ]
    ],
-   "2026-12-04": [],
+   "2026-12-04": [
+    [
+     "08:00",
+     "12:00",
+     {
+      "t": "Comité de seguimiento a contrato · Assiel Tobias Pérez Romo",
+      "l": "Sala 3"
+     }
+    ]
+   ],
    "2026-12-07": [],
    "2026-12-09": [
+    [
+     "08:00",
+     "10:00",
+     {
+      "t": "Comite a seguimiento de contrato · Assiel tobias Pérez Romo",
+      "l": "Sala 3"
+     }
+    ],
     [
      "10:00",
      "12:00",
