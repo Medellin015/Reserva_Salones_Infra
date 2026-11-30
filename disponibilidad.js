@@ -10,7 +10,7 @@
    datos en "ocupado", son los de la última lectura buena del mismo día. */
 window.DISPONIBILIDAD = {
  "verificado": "2026-11-30",
- "actualizado": "2026-11-30T06:00:39-05:00",
+ "actualizado": "2026-11-30T08:53:32-05:00",
  "avisado": null,
  "dias": [
   "2026-11-30",
@@ -620,14 +620,6 @@ window.DISPONIBILIDAD = {
      "12:00",
      {
       "t": "Taller de educación ambiental · Erika María Zea Díaz",
-      "l": "Sala 5"
-     }
-    ],
-    [
-     "14:00",
-     "16:00",
-     {
-      "t": "Grupo Primario · Natalia Iral Sanchez",
       "l": "Sala 5"
      }
     ]
