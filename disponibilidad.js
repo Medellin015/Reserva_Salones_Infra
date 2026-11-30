@@ -10,7 +10,7 @@
    datos en "ocupado", son los de la última lectura buena del mismo día. */
 window.DISPONIBILIDAD = {
  "verificado": "2026-11-30",
- "actualizado": "2026-11-30T09:26:38-05:00",
+ "actualizado": "2026-11-30T14:10:56-05:00",
  "avisado": null,
  "dias": [
   "2026-11-30",
@@ -306,6 +306,14 @@ window.DISPONIBILIDAD = {
      }
     ],
     [
+     "14:00",
+     "15:00",
+     {
+      "t": "05001-40-03-801-2026-00995-Primer llamado Desacato  · Jorge Ivan Jaramillo Perez",
+      "l": "Sala 2"
+     }
+    ],
+    [
      "15:00",
      "17:00",
      {
@@ -538,6 +546,14 @@ window.DISPONIBILIDAD = {
    ],
    "2026-12-03": [
     [
+     "08:00",
+     "08:30",
+     {
+      "t": "Mesa Geotecnia Contrato 4600108640 · Verónica Zapata",
+      "l": "Sala 3"
+     }
+    ],
+    [
      "08:30",
      "12:00",
      {
@@ -653,6 +669,14 @@ window.DISPONIBILIDAD = {
      "12:00",
      {
       "t": "Taller de educación ambiental · Erika María Zea Díaz",
+      "l": "Sala 5"
+     }
+    ],
+    [
+     "14:00",
+     "15:00",
+     {
+      "t": "Reunion de seguimiento de supervisión  · Assiel tobias Perez Romo",
       "l": "Sala 5"
      }
     ]
