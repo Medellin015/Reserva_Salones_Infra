@@ -10,7 +10,7 @@
    datos en "ocupado", son los de la última lectura buena del mismo día. */
 window.DISPONIBILIDAD = {
  "verificado": "2026-12-01",
- "actualizado": "2026-12-01T09:44:50-05:00",
+ "actualizado": "2026-12-01T09:47:03-05:00",
  "avisado": null,
  "dias": [
   "2026-11-30",
@@ -668,10 +668,27 @@ window.DISPONIBILIDAD = {
       "t": "Espacio de atención y consulta  · María José Mosquera Martínez",
       "l": "Sala 3"
      }
+    ],
+    [
+     "10:00",
+     "12:00",
+     {
+      "t": "Reunión de supervisión · LILIANA PATRICIA GARCIA GOMEZ",
+      "l": "Sala 3"
+     }
     ]
    ],
    "2026-12-11": [],
-   "2026-12-14": [],
+   "2026-12-14": [
+    [
+     "08:00",
+     "12:00",
+     {
+      "t": "Comite de seguimiento a contrato · Assiel Tobias Perez Romo",
+      "l": "Sala 3"
+     }
+    ]
+   ],
    "2026-12-15": [],
    "2026-12-16": [
     [
@@ -840,6 +857,14 @@ window.DISPONIBILIDAD = {
    ],
    "2026-12-10": [
     [
+     "08:00",
+     "10:00",
+     {
+      "t": "Reunión componente vial y seguimiento a contrato de seguimiento No 4600108587 de 2026 · LILIANA PATRICIA GARCIA GOMEZ",
+      "l": "Sala 5"
+     }
+    ],
+    [
      "10:00",
      "12:00",
      {
@@ -859,7 +884,16 @@ window.DISPONIBILIDAD = {
      }
     ]
    ],
-   "2026-12-15": [],
+   "2026-12-15": [
+    [
+     "08:00",
+     "12:00",
+     {
+      "t": "comite  de trabajo · MARIA ELENA MORALES HERNANDEZ",
+      "l": "Sala 5"
+     }
+    ]
+   ],
    "2026-12-16": [],
    "2026-12-17": [],
    "2026-12-18": [],
