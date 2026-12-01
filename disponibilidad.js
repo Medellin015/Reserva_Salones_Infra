@@ -10,7 +10,7 @@
    datos en "ocupado", son los de la última lectura buena del mismo día. */
 window.DISPONIBILIDAD = {
  "verificado": "2026-12-01",
- "actualizado": "2026-12-01T09:51:04-05:00",
+ "actualizado": "2026-12-01T09:53:21-05:00",
  "avisado": null,
  "dias": [
   "2026-11-30",
@@ -252,6 +252,14 @@ window.DISPONIBILIDAD = {
     ]
    ],
    "2026-12-22": [
+    [
+     "08:00",
+     "10:00",
+     {
+      "t": "SESGUIENTO AL CONTRATO No 4600108640 y 4600108640 de 2026 · LILIANA PATRICIA GARCIA GOMEZ",
+      "l": "Sala 1"
+     }
+    ],
     [
      "10:00",
      "12:00",
