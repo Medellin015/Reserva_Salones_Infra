@@ -10,7 +10,7 @@
    datos en "ocupado", son los de la última lectura buena del mismo día. */
 window.DISPONIBILIDAD = {
  "verificado": "2026-12-01",
- "actualizado": "2026-12-01T11:29:53-05:00",
+ "actualizado": "2026-12-01T14:03:40-05:00",
  "avisado": null,
  "dias": [
   "2026-11-30",
@@ -719,6 +719,14 @@ window.DISPONIBILIDAD = {
       "t": "Reunión de supervisión · LILIANA PATRICIA GARCIA GOMEZ",
       "l": "Sala 3"
      }
+    ],
+    [
+     "13:00",
+     "16:00",
+     {
+      "t": "EAD: Evaluación de expedientes · Víctor Gonzalo Rendón Santamaría",
+      "l": "Sala 3"
+     }
     ]
    ],
    "2026-12-11": [],
@@ -751,7 +759,16 @@ window.DISPONIBILIDAD = {
      }
     ]
    ],
-   "2026-12-17": [],
+   "2026-12-17": [
+    [
+     "13:00",
+     "16:00",
+     {
+      "t": "EAD: Evaluación de metas, expedientes en estructuración · Víctor Gonzalo Rendón S.",
+      "l": "Sala 3"
+     }
+    ]
+   ],
    "2026-12-18": [],
    "2026-12-21": [],
    "2026-12-22": [],
@@ -853,6 +870,14 @@ window.DISPONIBILIDAD = {
      "10:00",
      {
       "t": "REUNION DE SEGUIMIENTO CONTRATO 4600103271 DE 2024 · Kenny Juliet Sánchez Jaller",
+      "l": "Sala 5"
+     }
+    ],
+    [
+     "10:30",
+     "14:00",
+     {
+      "t": "EAD: Evlacuación de Expedientes · Victor Ganzalo Rendón Santamaría",
       "l": "Sala 5"
      }
     ],
