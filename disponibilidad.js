@@ -10,7 +10,7 @@
    datos en "ocupado", son los de la última lectura buena del mismo día. */
 window.DISPONIBILIDAD = {
  "verificado": "2026-12-01",
- "actualizado": "2026-12-01T14:36:59-05:00",
+ "actualizado": "2026-12-01T14:39:10-05:00",
  "avisado": null,
  "dias": [
   "2026-11-30",
@@ -756,7 +756,16 @@ window.DISPONIBILIDAD = {
      }
     ]
    ],
-   "2026-12-15": [],
+   "2026-12-15": [
+    [
+     "13:00",
+     "16:00",
+     {
+      "t": "EAD: Evaluación en la aplicación de IA en la estructuración de expediente. · Víctor Gonzalo Rendón S.",
+      "l": "Sala 3"
+     }
+    ]
+   ],
    "2026-12-16": [
     [
      "08:30",
