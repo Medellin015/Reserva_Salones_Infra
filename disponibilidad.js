@@ -10,7 +10,7 @@
    datos en "ocupado", son los de la última lectura buena del mismo día. */
 window.DISPONIBILIDAD = {
  "verificado": "2026-12-01",
- "actualizado": "2026-12-01T09:53:21-05:00",
+ "actualizado": "2026-12-01T10:34:17-05:00",
  "avisado": null,
  "dias": [
   "2026-11-30",
@@ -923,6 +923,14 @@ window.DISPONIBILIDAD = {
      "12:00",
      {
       "t": "Mesa de trabajo contrato  4600107714 de 2026 · MARIA ELENA MORALES HERNANDEZ",
+      "l": "Sala 5"
+     }
+    ],
+    [
+     "14:00",
+     "16:00",
+     {
+      "t": "Mesa tecnica · Mónica espinosa",
       "l": "Sala 5"
      }
     ]
