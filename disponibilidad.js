@@ -10,7 +10,7 @@
    datos en "ocupado", son los de la última lectura buena del mismo día. */
 window.DISPONIBILIDAD = {
  "verificado": "2026-12-01",
- "actualizado": "2026-12-01T09:47:03-05:00",
+ "actualizado": "2026-12-01T09:48:51-05:00",
  "avisado": null,
  "dias": [
   "2026-11-30",
@@ -230,7 +230,16 @@ window.DISPONIBILIDAD = {
     ]
    ],
    "2026-12-16": [],
-   "2026-12-17": [],
+   "2026-12-17": [
+    [
+     "08:00",
+     "10:00",
+     {
+      "t": "REUNIÓN DE SEGUIMIENTO CONTRATO No 4600108587 de 2026 · LILIANA PATRICIA GARCIA GOMEZ",
+      "l": "Sala 1"
+     }
+    ]
+   ],
    "2026-12-18": [],
    "2026-12-21": [
     [
@@ -434,7 +443,16 @@ window.DISPONIBILIDAD = {
      }
     ]
    ],
-   "2026-12-04": [],
+   "2026-12-04": [
+    [
+     "10:00",
+     "12:00",
+     {
+      "t": "Reuion · Anyi Higuera",
+      "l": "Sala 2"
+     }
+    ]
+   ],
    "2026-12-07": [],
    "2026-12-09": [
     [
@@ -457,7 +475,16 @@ window.DISPONIBILIDAD = {
      }
     ]
    ],
-   "2026-12-11": [],
+   "2026-12-11": [
+    [
+     "08:00",
+     "12:00",
+     {
+      "t": "REVISION DISEÑO VIAL CONTRATO No 4600108587 de 2026 · LILIANA PATRICIA GARCIA GOMEZ",
+      "l": "Sala 2"
+     }
+    ]
+   ],
    "2026-12-14": [],
    "2026-12-15": [
     [
