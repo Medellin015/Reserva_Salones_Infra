@@ -10,7 +10,7 @@
    datos en "ocupado", son los de la última lectura buena del mismo día. */
 window.DISPONIBILIDAD = {
  "verificado": "2026-12-01",
- "actualizado": "2026-12-01T15:20:48-05:00",
+ "actualizado": "2026-12-01T15:32:57-05:00",
  "avisado": null,
  "dias": [
   "2026-11-30",
@@ -950,7 +950,16 @@ window.DISPONIBILIDAD = {
      }
     ]
    ],
-   "2026-12-11": [],
+   "2026-12-11": [
+    [
+     "14:00",
+     "17:00",
+     {
+      "t": "Reunión Ambiental · Anyi Higuera",
+      "l": "Sala 5"
+     }
+    ]
+   ],
    "2026-12-14": [
     [
      "08:00",
