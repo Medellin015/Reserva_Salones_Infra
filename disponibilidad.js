@@ -10,7 +10,7 @@
    datos en "ocupado", son los de la última lectura buena del mismo día. */
 window.DISPONIBILIDAD = {
  "verificado": "2026-12-01",
- "actualizado": "2026-12-01T15:32:57-05:00",
+ "actualizado": "2026-12-01T16:10:59-05:00",
  "avisado": null,
  "dias": [
   "2026-11-30",
@@ -160,6 +160,14 @@ window.DISPONIBILIDAD = {
      "15:00",
      {
       "t": "Comite Seguimiento de obra contrato 4600108856 de 2026 · DORIS VALENCIA JARAMILLO",
+      "l": "Sala 1"
+     }
+    ],
+    [
+     "15:00",
+     "17:00",
+     {
+      "t": "COMITÉ CONTINGENCIAS 3 - EDU · David Alberto Hernández Parra",
       "l": "Sala 1"
      }
     ]
