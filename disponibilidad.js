@@ -10,7 +10,7 @@
    datos en "ocupado", son los de la última lectura buena del mismo día. */
 window.DISPONIBILIDAD = {
  "verificado": "2026-12-01",
- "actualizado": "2026-12-01T14:39:10-05:00",
+ "actualizado": "2026-12-01T15:16:18-05:00",
  "avisado": null,
  "dias": [
   "2026-11-30",
@@ -653,14 +653,6 @@ window.DISPONIBILIDAD = {
      "08:30",
      {
       "t": "Mesa Geotecnia Contrato 4600108640 · Verónica Zapata",
-      "l": "Sala 3"
-     }
-    ],
-    [
-     "08:30",
-     "12:00",
-     {
-      "t": "comité de supervisión de contrato 4600108640 de 2026 · LILIANA PATRICIA GARCIA GOMEZ",
       "l": "Sala 3"
      }
     ],
