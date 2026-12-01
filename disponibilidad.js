@@ -10,7 +10,7 @@
    datos en "ocupado", son los de la última lectura buena del mismo día. */
 window.DISPONIBILIDAD = {
  "verificado": "2026-12-01",
- "actualizado": "2026-12-01T09:48:51-05:00",
+ "actualizado": "2026-12-01T09:51:04-05:00",
  "avisado": null,
  "dias": [
   "2026-11-30",
@@ -683,6 +683,14 @@ window.DISPONIBILIDAD = {
      "12:00",
      {
       "t": "comité de seguimiento cto 4600103253 · LAURA LOPEZ",
+      "l": "Sala 3"
+     }
+    ],
+    [
+     "14:00",
+     "17:00",
+     {
+      "t": "Reunión · Anyi Higuera",
       "l": "Sala 3"
      }
     ]
