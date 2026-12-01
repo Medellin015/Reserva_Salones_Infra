@@ -10,7 +10,7 @@
    datos en "ocupado", son los de la última lectura buena del mismo día. */
 window.DISPONIBILIDAD = {
  "verificado": "2026-12-01",
- "actualizado": "2026-12-01T14:03:40-05:00",
+ "actualizado": "2026-12-01T14:36:59-05:00",
  "avisado": null,
  "dias": [
   "2026-11-30",
@@ -165,6 +165,14 @@ window.DISPONIBILIDAD = {
     ]
    ],
    "2026-12-03": [
+    [
+     "08:30",
+     "09:30",
+     {
+      "t": "REUNIÓN EQUIPO CONTINGENCIAS 3 · David Alberto Hernández Parra",
+      "l": "Sala 1"
+     }
+    ],
     [
      "10:00",
      "12:00",
