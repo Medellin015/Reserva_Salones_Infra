@@ -19,7 +19,7 @@ un botón hacia la nueva (ver "Dirección anterior").
 | `index.html` | Contenido de la página: encabezado, calendario, pasos, reglas y contacto. |
 | `styles.css` | Estilos, variables del tema claro y oscuro y diseño responsive. |
 | `logo-alcaldia-medellin.png` | Logo de la Alcaldía del encabezado. Si no carga, el encabezado queda solo con el nombre de la página. |
-| `config.js` | **Lo único que hay que editar**: enlace del formulario, horario de reservas, almuerzo (para los indicadores), contacto, salas (aforo, si está activa y enlace de su calendario), salas que se piden juntas y los enlaces rellenados de Forms (pedir y cancelar). |
+| `config.js` | **Lo único que hay que editar**: enlace del formulario, horario de reservas, almuerzo (para los indicadores), contacto, mínimo de personas por reserva, salas (aforo, si está activa y enlace de su calendario), salas que se piden juntas y los enlaces rellenados de Forms (pedir y cancelar). |
 | `app.js` | Pinta el calendario (la semana o el mes completo, con el botón de meses) y la pestaña de indicadores, maneja el tema claro/oscuro y el botón Copiar correo. |
 | `disponibilidad.js` | Horas ocupadas de cada sala. **Lo genera la tarea programada; no se edita a mano.** |
 | `uso.js` | Historial de lo reservado cada día en cada sala, para la pestaña de indicadores. **Lo genera la tarea programada; no se edita a mano.** |
@@ -147,6 +147,8 @@ cada sala en el mes elegido y mes a mes:
 - "Internas y externas por mes": las horas reservadas por la Secretaría de Infraestructura
   Física (internas), por otras dependencias (externas) y sin clasificar, con su parte de las
   horas reservadas del mes y una barra repartida (ver "Internas y externas").
+- "Internas y externas por sala": las mismas horas en cada sala en el mes elegido, con su parte
+  de las horas reservadas de esa sala, la misma barra y el total de todas las salas.
 
 Las horas se cuentan dentro del horario de reservas (07:30 a 17:30), también en los meses de
 antes de ese horario, y la ocupación es sobre los días hábiles del mes (lunes a viernes sin
@@ -240,6 +242,10 @@ del flujo y `HORARIO`.
 | Sala 3 | 12 personas | Activa |
 | Sala 4 | 15 personas | Deshabilitada desde el 08/10/2026 |
 | Sala 5 | 15 personas | Activa desde el 08/10/2026 |
+
+Las salas son para grupos de mínimo 6 personas. La página lo avisa arriba, junto al botón
+"Pedir una sala", y en las reglas; el número sale de `MINIMO_PERSONAS` en `config.js` (con
+`null` no se avisa). Es solo un aviso: el formulario y el flujo de reservas no lo revisan.
 
 Las únicas salas que se pueden unir en una sola son la 1 y la 2, para grupos de 21 a 40
 personas. Todo esto está en `SALAS` y `SALAS_JUNTAS` de `config.js`. La página saca de ahí la lista de salas con su
