@@ -10,7 +10,7 @@
    datos en "ocupado", son los de la última lectura buena del mismo día. */
 window.DISPONIBILIDAD = {
  "verificado": "2026-12-02",
- "actualizado": "2026-12-02T13:13:10-05:00",
+ "actualizado": "2026-12-02T14:01:10-05:00",
  "avisado": null,
  "dias": [
   "2026-11-30",
@@ -198,7 +198,16 @@ window.DISPONIBILIDAD = {
      }
     ]
    ],
-   "2026-12-04": [],
+   "2026-12-04": [
+    [
+     "09:00",
+     "12:00",
+     {
+      "t": "BIM · Camilo Rendon Vinasco",
+      "l": "Sala 1"
+     }
+    ]
+   ],
    "2026-12-07": [],
    "2026-12-09": [
     [
