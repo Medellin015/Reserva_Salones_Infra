@@ -10,7 +10,7 @@
    datos en "ocupado", son los de la última lectura buena del mismo día. */
 window.DISPONIBILIDAD = {
  "verificado": "2026-12-02",
- "actualizado": "2026-12-02T09:43:33-05:00",
+ "actualizado": "2026-12-02T10:00:42-05:00",
  "avisado": null,
  "dias": [
   "2026-11-30",
@@ -879,14 +879,6 @@ window.DISPONIBILIDAD = {
      "10:00",
      {
       "t": "REUNION DE SEGUIMIENTO CONTRATO 4600103271 DE 2024 · Kenny Juliet Sánchez Jaller",
-      "l": "Sala 5"
-     }
-    ],
-    [
-     "10:30",
-     "14:00",
-     {
-      "t": "EAD: Evlacuación de Expedientes · Victor Ganzalo Rendón Santamaría",
       "l": "Sala 5"
      }
     ],
