@@ -4,7 +4,7 @@
    Estructura del archivo:
      1. Formulario de reservas y horario
      2. Contacto
-     3. Salas: aforo, estado y enlaces de sus calendarios publicados
+     3. Salas: mínimo de personas, aforo, estado y enlaces de sus calendarios publicados
      4. Pedir desde el calendario (enlace de Forms con respuestas rellenadas)
      5. Cancelar desde el calendario (enlace del formulario de cancelación)
    Las constantes quedan en el ámbito global de la página; app.js las lee tal cual.
@@ -35,6 +35,10 @@ const ALMUERZO = { inicio: '12:00', fin: '14:00' };
 const CONTACTO = { correo: 'enercis.cuesta@medellin.gov.co' };
 
 /* ===== 3. Salas ===== */
+
+// Mínimo de personas por reserva. La página lo avisa arriba, junto al botón "Pedir una sala", y
+// en las reglas. El formulario y el flujo de reservas no lo revisan. Con null no se avisa.
+const MINIMO_PERSONAS = 6;
 
 // Cada sala lleva su nombre (igual al del calendario en sal9 y a la opción del formulario),
 // su aforo en personas, el color de su columna y el enlace publicado de su calendario.

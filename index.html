@@ -27,6 +27,11 @@
     <p class="ey">CAM La Alpujarra · Piso 9 · Unidad Administrativa</p>
     <h1>Salas de reunión del piso 9</h1>
     <p class="lede">Revise la disponibilidad de la sala, pida el horario en el formulario y espere la confirmación por correo. Ninguna reserva queda en firme sin esa confirmación.</p>
+    <!-- Mínimo de personas por reserva: app.js pone el número de MINIMO_PERSONAS (config.js) o quita el aviso -->
+    <p class="aviso-min" id="aviso-minimo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.6"/><path d="M16 14.1c2.3.2 4 1.8 4.5 4.9"/></svg>
+      <span>Las salas son para grupos de <b id="aviso-minimo-n">mínimo 6 personas</b>.</span>
+    </p>
     <a class="btn btn-p" id="btn-form" href="#" target="_blank" rel="noopener">
       Pedir una sala
       <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>

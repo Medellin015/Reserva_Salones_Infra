@@ -1,13 +1,14 @@
 'use strict';
 /* ============================================================================
    Salas Piso 9 CAM — página de disponibilidad y acceso al formulario
-   Lee FORM_URL, HORARIO, ALMUERZO, CONTACTO, SALAS, SALAS_JUNTAS, FORM_PREFILL y CANCELAR_PREFILL de config.js, y
-   las horas ocupadas de disponibilidad.js; los dos se cargan antes que este archivo.
+   Lee FORM_URL, HORARIO, ALMUERZO, CONTACTO, MINIMO_PERSONAS, SALAS, SALAS_JUNTAS, FORM_PREFILL y
+   CANCELAR_PREFILL de config.js, y las horas ocupadas de disponibilidad.js; los dos se cargan
+   antes que este archivo.
    Estructura del archivo:
      1. Utilidades
      2. Calendario de disponibilidad (y enlace de Forms con respuestas rellenadas)
      3. Tema claro/oscuro
-     4. Reglas de las salas, contacto y copiar correo
+     4. Aviso del mínimo de personas, reglas de las salas, contacto y copiar correo
      5. Arranque
    ============================================================================ */
 
@@ -978,16 +979,23 @@ const renderIndicadores = () => {
   }).join('');
   const tablaMeses = `<table class="ind-tabla ind-meses"><caption class="sr">Uso de cada sala por mes y lo que quedó disponible</caption><thead><tr><th scope="col">Mes</th>${r.salas.map((s) => `<th scope="col">${escapar(s.nombre)}</th>`).join('')}<th scope="col">Todas</th><th scope="col">Disponible</th></tr></thead><tbody>${filasMeses}</tbody></table>`;
 
-  // Internas y externas por mes: horas de cada tipo y su parte de las horas reservadas, con una
-  // barra repartida. Sin clasificar: las reservas sin la marca del flujo.
-  const celdaTipo = (h, x, nombre) => `<td title="${escapar(`${nombre} en ${mesLargo(x.mes)}: ${horasTexto(h)}${x.total.horas ? `, ${pctTexto(h / x.total.horas)} de las horas reservadas` : ''}`)}"><span class="ind-mv">${horasTexto(h)}</span> <span class="ind-mp">${x.total.horas ? pctTexto(h / x.total.horas) : '—'}</span></td>`;
-  const filasTipos = porMes.map((x) => {
-    const parte = (h) => (x.total.horas ? (h / x.total.horas) * 100 : 0);
-    const [pi, pe] = [parte(x.total.internas), parte(x.total.externas)];
-    const barra = `<td aria-hidden="true"><span class="ind-mini ind-reparto"><i class="int" style="width:${pi.toFixed(2)}%"></i><i class="ext" style="left:${pi.toFixed(2)}%;width:${pe.toFixed(2)}%"></i><i class="sin" style="left:${(pi + pe).toFixed(2)}%;width:${parte(x.total.sinClase).toFixed(2)}%"></i></span></td>`;
-    return `<tr${x.mes === mesIndicadores ? ' class="ind-sel"' : ''}>${cabezaMes(x)}${celdaTipo(x.total.internas, x, 'Internas')}${celdaTipo(x.total.externas, x, 'Externas')}${celdaTipo(x.total.sinClase, x, 'Sin clasificar')}${barra}</tr>`;
-  }).join('');
-  const tablaTipos = `<table class="ind-tabla ind-meses ind-tipos"><caption class="sr">Horas reservadas internas y externas por mes</caption><thead><tr><th scope="col">Mes</th><th scope="col">Internas</th><th scope="col">Externas</th><th scope="col">Sin clasificar</th><th scope="col">Reparto</th></tr></thead><tbody>${filasTipos}</tbody></table>`;
+  // Internas y externas: horas de cada tipo y su parte de las horas reservadas, con una barra
+  // repartida. x es un mes (su total) o una sala, con horas, internas, externas y sinClase; donde
+  // completa el título de cada cifra. Sin clasificar: las reservas sin la marca del flujo.
+  const celdaTipo = (h, x, titulo) => `<td title="${escapar(`${titulo}: ${horasTexto(h)}${x.horas ? `, ${pctTexto(h / x.horas)} de las horas reservadas` : ''}`)}"><span class="ind-mv">${horasTexto(h)}</span> <span class="ind-mp">${x.horas ? pctTexto(h / x.horas) : '—'}</span></td>`;
+  const reparto = (x) => {
+    const parte = (h) => (x.horas ? (h / x.horas) * 100 : 0);
+    const [pi, pe] = [parte(x.internas), parte(x.externas)];
+    return `<td aria-hidden="true"><span class="ind-mini ind-reparto"><i class="int" style="width:${pi.toFixed(2)}%"></i><i class="ext" style="left:${pi.toFixed(2)}%;width:${pe.toFixed(2)}%"></i><i class="sin" style="left:${(pi + pe).toFixed(2)}%;width:${parte(x.sinClase).toFixed(2)}%"></i></span></td>`;
+  };
+  const celdasTipos = (x, donde) => `${celdaTipo(x.internas, x, `Internas ${donde}`)}${celdaTipo(x.externas, x, `Externas ${donde}`)}${celdaTipo(x.sinClase, x, `Sin clasificar ${donde}`)}${reparto(x)}`;
+  const cabezaTipos = (primera) => `<thead><tr><th scope="col">${primera}</th><th scope="col">Internas</th><th scope="col">Externas</th><th scope="col">Sin clasificar</th><th scope="col">Reparto</th></tr></thead>`;
+  const filasTipos = porMes.map((x) => `<tr${x.mes === mesIndicadores ? ' class="ind-sel"' : ''}>${cabezaMes(x)}${celdasTipos(x.total, `en ${mesLargo(x.mes)}`)}</tr>`).join('');
+  const tablaTipos = `<table class="ind-tabla ind-meses ind-tipos"><caption class="sr">Horas reservadas internas y externas por mes</caption>${cabezaTipos('Mes')}<tbody>${filasTipos}</tbody></table>`;
+  // Por sala, en el mes elegido arriba, con el total de todas las salas al final.
+  const filasTiposSala = r.porSala.map((s) => `<tr><th scope="row">${escapar(s.sala.nombre)}</th>${celdasTipos(s, `de la ${s.sala.nombre} en ${mesLargo(r.mes)}`)}</tr>`).join('')
+    + `<tr class="ind-total"><th scope="row">Todas</th>${celdasTipos(r.total, `de todas las salas en ${mesLargo(r.mes)}`)}</tr>`;
+  const tablaTiposSala = `<table class="ind-tabla ind-meses ind-tipos"><caption class="sr">Horas reservadas internas y externas por sala en ${mesLargo(r.mes)}</caption>${cabezaTipos('Sala')}<tbody>${filasTiposSala}</tbody></table>`;
 
   cont.innerHTML = `<div class="ind">
     <div class="ind-filtros"><label for="ind-mes">Mes</label><select id="ind-mes">${opciones}</select><span class="ind-nota">Usadas: días que ya pasaron. Programadas: de hoy en adelante.${uso && uso.desde ? ` Historial desde el ${fechaConAno(uso.desde)}.` : ''}</span></div>
@@ -1008,6 +1016,9 @@ const renderIndicadores = () => {
     <h3>Internas y externas por mes</h3>
     <p class="ind-nota ind-nota-meses">Horas reservadas por la Secretaría de Infraestructura Física (internas) y por otras dependencias (externas), según la dependencia que se marcó en el formulario, y su parte de las horas reservadas del mes. Las de la planilla toman la dependencia de la persona cuando también pidió sala por el formulario y, si no, van como internas. Las demás reservas sin dependencia van como "Sin clasificar".</p>
     <div class="ind-tabla-wrap">${tablaTipos}</div>
+    <h3>Internas y externas por sala</h3>
+    <p class="ind-nota ind-nota-meses">Las mismas horas en cada sala en ${mesLargo(r.mes)}, el mes elegido arriba, y su parte de las horas reservadas de esa sala.</p>
+    <div class="ind-tabla-wrap">${tablaTiposSala}</div>
     <p class="ind-leyenda"><span><i class="int"></i>Internas</span><span><i class="ext"></i>Externas</span><span><i class="sin"></i>Sin clasificar</span></p>
   </div>`;
 };
@@ -1116,14 +1127,35 @@ const iniciarTema = () => {
   });
 };
 
-/* ===== 4. Reglas de las salas, contacto y copiar correo ===== */
+/* ===== 4. Aviso del mínimo de personas, reglas de las salas, contacto y copiar correo ===== */
 
-// Aforos, salas que se piden juntas y salas deshabilitadas salen de config.js, para que las
-// reglas cambien solas cuando cambie una sala.
+// Mínimo de personas por reserva (MINIMO_PERSONAS en config.js): el aviso de arriba, junto al
+// botón de pedir, y la primera regla de las salas. Si falta (un config.js viejo guardado en el
+// navegador), es 6; con null no se avisa, y si no es un número entero de 2 en adelante tampoco,
+// pero además avisa en la consola.
+const minimoPersonas = (() => {
+  if (typeof MINIMO_PERSONAS === 'undefined') return 6;
+  if (MINIMO_PERSONAS === null) return 0;
+  if (Number.isInteger(MINIMO_PERSONAS) && MINIMO_PERSONAS >= 2) return MINIMO_PERSONAS;
+  console.warn('MINIMO_PERSONAS de config.js no es válido (use un número entero, como 6, o null); no se muestra el aviso del mínimo de personas.');
+  return 0;
+})();
+// El aviso ya viene en la página con 6; aquí se pone el número de config.js o se quita.
+const iniciarAvisoMinimo = () => {
+  const aviso = $('#aviso-minimo');
+  if (!aviso) return;
+  if (!minimoPersonas) { aviso.remove(); return; }
+  const n = $('#aviso-minimo-n');
+  if (n) n.textContent = `mínimo ${minimoPersonas} personas`;
+};
+
+// Mínimo de personas, aforos, salas que se piden juntas y salas deshabilitadas salen de
+// config.js, para que las reglas cambien solas cuando cambie una sala.
 const reglasDeSalas = () => {
   const activas = salasActivas();
   const conCupo = activas.filter((s) => Number(s.aforo) > 0);
   const reglas = [];
+  if (minimoPersonas) reglas.push(`Las salas son para grupos de mínimo ${minimoPersonas} personas.`);
   if (conCupo.length) reglas.push(`Aforo: ${conCupo.map((s, i) => `${s.nombre}, ${s.aforo}${i === 0 ? ' personas' : ''}`).join('; ')}.`);
   const grupos = gruposJuntos()
     .map((nombres) => nombres.map((n) => conCupo.find((s) => s.nombre === n)))
@@ -1181,5 +1213,6 @@ iniciarDisponibilidad();
 iniciarIndicadores();
 iniciarPestanas();
 iniciarTema();
+iniciarAvisoMinimo();
 iniciarReglas();
 iniciarContacto();
