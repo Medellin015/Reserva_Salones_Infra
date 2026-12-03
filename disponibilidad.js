@@ -10,7 +10,7 @@
    datos en "ocupado", son los de la última lectura buena del mismo día. */
 window.DISPONIBILIDAD = {
  "verificado": "2026-12-03",
- "actualizado": "2026-12-03T06:00:44-05:00",
+ "actualizado": "2026-12-03T15:37:42-05:00",
  "avisado": null,
  "dias": [
   "2026-11-30",
@@ -210,6 +210,14 @@ window.DISPONIBILIDAD = {
    ],
    "2026-12-07": [],
    "2026-12-09": [
+    [
+     "10:00",
+     "12:00",
+     {
+      "t": "Capacitación unidad de Ejecución de Proyectos - Proceso de PQRSD · Ana Cristina Alzate Serna",
+      "l": "Salas 1 y 2"
+     }
+    ],
     [
      "14:00",
      "18:00",
@@ -488,6 +496,14 @@ window.DISPONIBILIDAD = {
    ],
    "2026-12-07": [],
    "2026-12-09": [
+    [
+     "10:00",
+     "12:00",
+     {
+      "t": "Capacitación unidad de Ejecución de Proyectos - Proceso de PQRSD · Ana Cristina Alzate Serna",
+      "l": "Salas 1 y 2"
+     }
+    ],
     [
      "14:00",
      "18:00",
