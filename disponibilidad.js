@@ -10,7 +10,7 @@
    datos en "ocupado", son los de la última lectura buena del mismo día. */
 window.DISPONIBILIDAD = {
  "verificado": "2026-12-03",
- "actualizado": "2026-12-03T15:58:22-05:00",
+ "actualizado": "2026-12-03T16:00:38-05:00",
  "avisado": null,
  "dias": [
   "2026-11-30",
@@ -377,7 +377,16 @@ window.DISPONIBILIDAD = {
    "2027-01-20": [],
    "2027-01-21": [],
    "2027-01-22": [],
-   "2027-01-25": [],
+   "2027-01-25": [
+    [
+     "08:00",
+     "10:00",
+     {
+      "t": "Comité de seguimiento territorial · Gabriel Cardona",
+      "l": "Salas 1 y 2"
+     }
+    ]
+   ],
    "2027-01-26": [],
    "2027-01-27": [],
    "2027-01-28": [],
@@ -645,7 +654,16 @@ window.DISPONIBILIDAD = {
    "2027-01-20": [],
    "2027-01-21": [],
    "2027-01-22": [],
-   "2027-01-25": [],
+   "2027-01-25": [
+    [
+     "08:00",
+     "10:00",
+     {
+      "t": "Comité de seguimiento territorial · Gabriel Cardona",
+      "l": "Salas 1 y 2"
+     }
+    ]
+   ],
    "2027-01-26": [],
    "2027-01-27": [],
    "2027-01-28": [],
