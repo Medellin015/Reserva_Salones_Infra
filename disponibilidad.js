@@ -10,7 +10,7 @@
    datos en "ocupado", son los de la última lectura buena del mismo día. */
 window.DISPONIBILIDAD = {
  "verificado": "2026-12-04",
- "actualizado": "2026-12-04T08:27:34-05:00",
+ "actualizado": "2026-12-04T10:55:30-05:00",
  "avisado": null,
  "dias": [
   "2026-11-30",
@@ -256,6 +256,14 @@ window.DISPONIBILIDAD = {
      "10:00",
      {
       "t": "Comité de seguimiento territorial  · Gabriel Cardona",
+      "l": "Salas 1 y 2"
+     }
+    ],
+    [
+     "10:00",
+     "12:00",
+     {
+      "t": "capacitación sistema de seguimiento PQR    · Ana Cristina Alzate",
       "l": "Salas 1 y 2"
      }
     ]
@@ -603,6 +611,14 @@ window.DISPONIBILIDAD = {
      "10:00",
      {
       "t": "Comité de seguimiento territorial  · Gabriel Cardona",
+      "l": "Salas 1 y 2"
+     }
+    ],
+    [
+     "10:00",
+     "12:00",
+     {
+      "t": "capacitación sistema de seguimiento PQR    · Ana Cristina Alzate",
       "l": "Salas 1 y 2"
      }
     ]
