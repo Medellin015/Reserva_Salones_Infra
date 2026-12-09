@@ -10,7 +10,7 @@
    datos en "ocupado", son los de la última lectura buena del mismo día. */
 window.DISPONIBILIDAD = {
  "verificado": "2026-12-09",
- "actualizado": "2026-12-09T09:09:39-05:00",
+ "actualizado": "2026-12-09T10:35:46-05:00",
  "avisado": null,
  "dias": [
   "2026-12-07",
@@ -157,7 +157,16 @@ window.DISPONIBILIDAD = {
      }
     ]
    ],
-   "2026-12-16": [],
+   "2026-12-16": [
+    [
+     "09:00",
+     "12:00",
+     {
+      "t": "COMITÉS DE LIQUIDACIÓN CONTRACTUAL · OLGA LUCIA SUAREZ MORENO",
+      "l": "Sala 1"
+     }
+    ]
+   ],
    "2026-12-17": [
     [
      "08:00",
