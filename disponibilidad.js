@@ -10,7 +10,7 @@
    datos en "ocupado", son los de la última lectura buena del mismo día. */
 window.DISPONIBILIDAD = {
  "verificado": "2026-12-09",
- "actualizado": "2026-12-09T08:05:33-05:00",
+ "actualizado": "2026-12-09T08:25:11-05:00",
  "avisado": null,
  "dias": [
   "2026-12-07",
@@ -164,6 +164,14 @@ window.DISPONIBILIDAD = {
      "10:00",
      {
       "t": "REUNIÓN DE SEGUIMIENTO CONTRATO No 4600108587 de 2026 · LILIANA PATRICIA GARCIA GOMEZ",
+      "l": "Sala 1"
+     }
+    ],
+    [
+     "13:30",
+     "16:00",
+     {
+      "t": "Comite contrato 4600108856 de 2026 · DORIS VALENCIA JARAMILLO",
       "l": "Sala 1"
      }
     ]
