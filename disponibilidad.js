@@ -10,7 +10,7 @@
    datos en "ocupado", son los de la última lectura buena del mismo día. */
 window.DISPONIBILIDAD = {
  "verificado": "2026-12-09",
- "actualizado": "2026-12-09T10:35:46-05:00",
+ "actualizado": "2026-12-09T14:57:49-05:00",
  "avisado": null,
  "dias": [
   "2026-12-07",
@@ -575,6 +575,14 @@ window.DISPONIBILIDAD = {
      }
     ],
     [
+     "10:00",
+     "11:30",
+     {
+      "t": "Inducción nuevos contratistas  · Jessica Carmona",
+      "l": "Sala 3"
+     }
+    ],
+    [
      "13:00",
      "16:00",
      {
@@ -784,7 +792,16 @@ window.DISPONIBILIDAD = {
      }
     ]
    ],
-   "2026-12-16": [],
+   "2026-12-16": [
+    [
+     "08:30",
+     "12:00",
+     {
+      "t": "Comite seguimiento a contrato · Assiel Perez",
+      "l": "Sala 5"
+     }
+    ]
+   ],
    "2026-12-17": [],
    "2026-12-18": [],
    "2026-12-21": [],
