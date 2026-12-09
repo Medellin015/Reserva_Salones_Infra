@@ -10,7 +10,7 @@
    datos en "ocupado", son los de la última lectura buena del mismo día. */
 window.DISPONIBILIDAD = {
  "verificado": "2026-12-09",
- "actualizado": "2026-12-09T08:03:17-05:00",
+ "actualizado": "2026-12-09T08:05:33-05:00",
  "avisado": null,
  "dias": [
   "2026-12-07",
@@ -762,7 +762,16 @@ window.DISPONIBILIDAD = {
    "2026-12-17": [],
    "2026-12-18": [],
    "2026-12-21": [],
-   "2026-12-22": [],
+   "2026-12-22": [
+    [
+     "08:00",
+     "12:00",
+     {
+      "t": "Seguimiento Gerencial Proyecto Metro del a 80 · Luisa Fernanda Bedoya Rojas",
+      "l": "Sala 5"
+     }
+    ]
+   ],
    "2026-12-23": [],
    "2026-12-24": [],
    "2026-12-28": [],
