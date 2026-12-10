@@ -10,7 +10,7 @@
    datos en "ocupado", son los de la última lectura buena del mismo día. */
 window.DISPONIBILIDAD = {
  "verificado": "2026-12-10",
- "actualizado": "2026-12-10T06:00:57-05:00",
+ "actualizado": "2026-12-10T09:05:12-05:00",
  "avisado": null,
  "dias": [
   "2026-12-07",
@@ -616,6 +616,14 @@ window.DISPONIBILIDAD = {
      "10:30",
      {
       "t": "Seguimiento contrato ciloparqueaderos · Wilfrido Jose Ascendra Aroachan",
+      "l": "Sala 3"
+     }
+    ],
+    [
+     "10:30",
+     "12:00",
+     {
+      "t": "CIERRE CONTRACTUAL PP 2026 · David Alberto Hernández Parra",
       "l": "Sala 3"
      }
     ],
