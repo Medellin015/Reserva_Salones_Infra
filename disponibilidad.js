@@ -10,7 +10,7 @@
    datos en "ocupado", son los de la última lectura buena del mismo día. */
 window.DISPONIBILIDAD = {
  "verificado": "2026-12-10",
- "actualizado": "2026-12-10T09:05:12-05:00",
+ "actualizado": "2026-12-10T10:07:01-05:00",
  "avisado": null,
  "dias": [
   "2026-12-07",
@@ -591,7 +591,16 @@ window.DISPONIBILIDAD = {
      }
     ]
    ],
-   "2026-12-11": [],
+   "2026-12-11": [
+    [
+     "09:00",
+     "10:30",
+     {
+      "t": "Mesa de trabajo siclo tuta  · Brenda Montes",
+      "l": "Sala 3"
+     }
+    ]
+   ],
    "2026-12-14": [
     [
      "08:00",
