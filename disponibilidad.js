@@ -10,7 +10,7 @@
    datos en "ocupado", son los de la última lectura buena del mismo día. */
 window.DISPONIBILIDAD = {
  "verificado": "2026-12-10",
- "actualizado": "2026-12-10T11:07:45-05:00",
+ "actualizado": "2026-12-10T11:51:48-05:00",
  "avisado": null,
  "dias": [
   "2026-12-07",
@@ -418,6 +418,14 @@ window.DISPONIBILIDAD = {
       "t": "Mesa de gobernanza y gestión de recurso hídrico  · Maribel Duque",
       "l": "Salas 1 y 2",
       "k": "e"
+     }
+    ],
+    [
+     "14:00",
+     "16:30",
+     {
+      "t": "Medida de Rehabilitación en Salud Gobernación de Antioquia · Andree Uribe",
+      "l": "Sala 2"
      }
     ]
    ],
