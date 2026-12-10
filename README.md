@@ -54,7 +54,7 @@ misma las horas ocupadas.
      principal sale de Power Automate.
    - **A mano**, en la pestaña Actions → "Actualizar disponibilidad" → "Run workflow".
 2. Calcula las horas ocupadas de lunes a viernes desde el lunes de la semana actual
-   (también los días que ya pasaron) hasta el fin del segundo mes siguiente, y anota
+   (también los días que ya pasaron) hasta el fin del último mes de la página, y anota
    cuáles de esos días son festivos en Colombia. Un sábado o un domingo empieza en la
    semana que viene. Solo si algo cambió, hace commit de `disponibilidad.js` en `main` y
    llama al flujo "Publicar aplicación", que lo sube a Firebase Hosting en uno o dos
@@ -68,7 +68,7 @@ misma las horas ocupadas.
    van rayadas porque están fuera del horario de reservas (ver "Horario de reservas").
    En el celular el calendario se desliza de lado y abre en el día de hoy.
    El botón del mes ("Octubre 2026") abre la lista de los meses con datos: el mes en
-   curso y los dos siguientes (ver "Meses que se pueden ver"). Al elegir uno se ve el mes
+   curso y los 11 siguientes (ver "Meses que se pueden ver"). Al elegir uno se ve el mes
    completo, una fila por semana, con una barra por sala en cada día que va de 07:00 a
    18:00; lo de color está reservado y, al pasar el ratón, el día dice las horas ocupadas
    de cada sala. Al tocar un día se abre su semana. Al lado del botón están "Todo el mes"
@@ -101,28 +101,37 @@ reactivarla. Desde esa misma pestaña se puede lanzar a mano con "Run workflow".
 
 ## Meses que se pueden ver
 
-La página muestra el mes en curso y los dos siguientes (`MESES` en
+La página muestra el mes en curso y los 11 siguientes (`MESES = 12` en
 `scripts/actualizar-disponibilidad.js`). El límite lo pone Outlook: un calendario
-publicado solo trae las citas de cierto rango de fechas hacia adelante. El 14/10/2026 el
-de las salas traía citas hasta el 29 de diciembre, así que alcanza para tres meses. Si la
-página mostrara más meses de los que Outlook publica, esos días se verían libres aunque
-tuvieran reservas.
+publicado solo trae las citas de cierto rango de fechas hacia adelante, y si la página
+mostrara más meses de los que Outlook publica, esos días se verían libres aunque tuvieran
+reservas.
 
-Para ver más meses:
+El 10/12/2026 se comprobó que ese rango es de un año, el máximo que permite Outlook:
 
-1. Un administrador de Exchange Online amplía el rango publicado del calendario de cada
-   sala, por ejemplo a un año:
+- Los calendarios de las Salas 1 y 2 traían citas sueltas del 25/10/2027 y del 08/11/2027.
+- Una serie que en Outlook llega al 27/12/2027 venía publicada solo hasta el 06/12/2027, el
+  último lunes antes del 10/12/2027: Outlook corta lo que pasa de un año.
+- Las Salas 3 y 5 no tenían reservas tan lejanas, así que su rango no se pudo comprobar.
+  Se publican desde el mismo buzón (sal9), pero eso no asegura el mismo rango.
 
-   ```powershell
-   Set-MailboxCalendarFolder -Identity "sal9@medellin.gov.co:\Calendario\Sala 1" -PublishDateRangeTo OneYear
-   ```
+Con 12 meses, el último día de la página nunca pasa de un año después de hoy. Con 13, los
+últimos días se verían libres aunque estuvieran reservados. Antes la página mostraba tres
+meses: el 14/10/2026 el calendario solo traía citas hasta el 29 de diciembre, y eso se tomó
+como el límite de Outlook.
 
-   Se corre una vez por sala. Los valores posibles son `OneDay`, `ThreeDays`, `OneWeek`,
-   `OneMonth`, `ThreeMonths`, `SixMonths` y `OneYear`. `Get-MailboxCalendarFolder` con la
-   misma identidad muestra el rango actual; si la carpeta de la sala tiene otra ruta,
-   `Get-MailboxFolderStatistics sal9@medellin.gov.co -FolderScope Calendar` la muestra.
-2. Después se sube `MESES` en el script. La página no necesita cambios: la lista de meses
-   sale de los datos.
+Si una sala llegara a publicar menos, un administrador de Exchange Online revisa su rango y
+lo amplía a un año:
+
+```powershell
+Get-MailboxCalendarFolder -Identity "sal9@medellin.gov.co:\Calendario\Sala 1"
+Set-MailboxCalendarFolder -Identity "sal9@medellin.gov.co:\Calendario\Sala 1" -PublishDateRangeTo OneYear
+```
+
+Se corre una vez por sala. Los valores posibles son `OneDay`, `ThreeDays`, `OneWeek`,
+`OneMonth`, `ThreeMonths`, `SixMonths` y `OneYear`. Si la carpeta de la sala tiene otra
+ruta, `Get-MailboxFolderStatistics sal9@medellin.gov.co -FolderScope Calendar` la muestra.
+Al cambiar `MESES`, la página no necesita cambios: la lista de meses sale de los datos.
 
 ## Indicadores de uso
 
@@ -139,8 +148,8 @@ cada sala en el mes elegido y mes a mes:
 - Horas por día de la semana y qué parte de las salas está ocupada en cada media hora.
 - Una tabla con todas las cifras por sala.
 - "Uso por mes": las horas y la ocupación de cada sala en cada mes que se puede elegir (desde
-  el primero del historial hasta dos meses después del actual), con una barra corta de lo usado
-  y lo programado. Al pasar el ratón por una cifra se ven las horas usadas, las programadas y el
+  el primero del historial hasta el último de la página, 11 meses después del actual), con
+  una barra corta de lo usado y lo programado. Al pasar el ratón por una cifra se ven las horas usadas, las programadas y el
   número de reservas. La última columna, "Disponible", es la parte del horario de reservas de
   todas las salas que quedó libre ese mes, con sus horas. El mes elegido arriba va resaltado y,
   en el celular, la columna del mes queda fija al deslizar la tabla.

@@ -418,7 +418,7 @@ const renderDisponibilidad = () => {
     return;
   }
   // Días con datos: los hábiles y, aparte, los festivos. Van del lunes de esta semana (también
-  // los días que ya pasaron) al fin del segundo mes siguiente.
+  // los días que ya pasaron) al fin del último mes que publica la tarea (MESES en el script).
   const esFecha = (d) => /^\d{4}-\d{2}-\d{2}$/.test(d);
   const habiles = datos.dias.filter(esFecha);
   const festivos = Array.isArray(datos.festivos) ? datos.festivos.filter(esFecha) : [];

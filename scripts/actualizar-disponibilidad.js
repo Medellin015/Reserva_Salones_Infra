@@ -6,9 +6,9 @@
      node scripts/actualizar-disponibilidad.js
    Lee el enlace ICS de cada sala (el mismo enlace publicado de config.js, con
    calendar.ics en vez de calendar.html), calcula las horas ocupadas de lunes a viernes
-   (sin festivos de Colombia) desde la semana actual hasta el fin del segundo mes
-   siguiente, con el asunto y la descripción de cada reserva si el calendario los
-   publica, y escribe disponibilidad.js solo si algo cambió. También lleva en uso.js el
+   (sin festivos de Colombia) desde la semana actual hasta el fin del último mes que
+   muestra la página (MESES), con el asunto y la descripción de cada reserva si el
+   calendario los publica, y escribe disponibilidad.js solo si algo cambió. También lleva en uso.js el
    historial de lo reservado cada día, para la pestaña de indicadores de la página.
    Estructura del archivo:
      1. Configuración
@@ -37,10 +37,12 @@ const ARCHIVO_CLASIFICACION = path.join(__dirname, 'clasificacion-anterior.json'
 // Hasta cuántos días atrás se leen las citas del ICS para el historial de uso. Outlook solo
 // publica cierto rango hacia atrás; lo que ya no publica se conserva en uso.js.
 const DIAS_HISTORIAL = 400;
-// Meses que muestra la página: el mes en curso y los dos siguientes. Outlook solo publica las
-// citas de cierto rango de fechas hacia adelante; antes de subir este número hay que ampliar ese
-// rango en el calendario publicado de cada sala (ver README, "Meses que se pueden ver").
-const MESES = 3;
+// Meses que muestra la página: el mes en curso y los 11 siguientes. Outlook publica las citas de
+// un año hacia adelante (comprobado el 10/12/2026 en las Salas 1 y 2), y un año es su máximo: con
+// 12 meses el último día de la página nunca pasa de un año después de hoy. Con más, los días que
+// Outlook todavía no publica se verían libres aunque estuvieran reservados (ver README, "Meses
+// que se pueden ver").
+const MESES = 12;
 const MS_MIN = 60000;
 const MS_DIA = 1440 * MS_MIN;
 // Colombia no cambia de hora: Bogotá es siempre UTC-5.
@@ -698,7 +700,8 @@ const escribir = (datos) => {
    verificado: último día (Bogotá) en que se pudo leer al menos un calendario.
    actualizado: última vez que cambió algo de este archivo.
    avisado: día en que la tarea quedó en rojo por no poder leer ningún calendario.
-   dias: días hábiles desde el lunes de esta semana hasta el fin del segundo mes siguiente;
+   dias: días hábiles desde el lunes de esta semana hasta el fin del último mes que muestra
+   la página (MESES en el script);
    festivos: los de ese rango.
    errores: salas cuyo calendario no se pudo leer en la última ejecución; si conservan
    datos en "ocupado", son los de la última lectura buena del mismo día. */
