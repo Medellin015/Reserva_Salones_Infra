@@ -11,7 +11,7 @@
    datos en "ocupado", son los de la última lectura buena del mismo día. */
 window.DISPONIBILIDAD = {
  "verificado": "2026-12-11",
- "actualizado": "2026-12-11T13:57:48-05:00",
+ "actualizado": "2026-12-11T14:06:18-05:00",
  "avisado": null,
  "dias": [
   "2026-12-07",
@@ -1996,7 +1996,16 @@ window.DISPONIBILIDAD = {
      }
     ]
    ],
-   "2027-01-08": [],
+   "2027-01-08": [
+    [
+     "07:30",
+     "17:30",
+     {
+      "t": "Fuera de servicio  · Enercis Cuesta Mosquera",
+      "l": "Sala 3"
+     }
+    ]
+   ],
    "2027-01-12": [],
    "2027-01-13": [],
    "2027-01-14": [],
