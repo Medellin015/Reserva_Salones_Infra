@@ -11,7 +11,7 @@
    datos en "ocupado", son los de la última lectura buena del mismo día. */
 window.DISPONIBILIDAD = {
  "verificado": "2026-12-11",
- "actualizado": "2026-12-11T14:42:52-05:00",
+ "actualizado": "2026-12-11T14:51:59-05:00",
  "avisado": null,
  "dias": [
   "2026-12-07",
@@ -2074,14 +2074,86 @@ window.DISPONIBILIDAD = {
      }
     ]
    ],
-   "2027-01-20": [],
-   "2027-01-21": [],
-   "2027-01-22": [],
-   "2027-01-25": [],
-   "2027-01-26": [],
-   "2027-01-27": [],
-   "2027-01-28": [],
-   "2027-01-29": [],
+   "2027-01-20": [
+    [
+     "07:30",
+     "17:30",
+     {
+      "t": "Fuera de servicio  · Enercis Cuesta Mosquera",
+      "l": "Sala 3"
+     }
+    ]
+   ],
+   "2027-01-21": [
+    [
+     "07:30",
+     "17:30",
+     {
+      "t": "fuera de servicio  · enercis cuesta mosquera",
+      "l": "Sala 3"
+     }
+    ]
+   ],
+   "2027-01-22": [
+    [
+     "07:30",
+     "17:30",
+     {
+      "t": "fuera de servicio  · Enercis Cuesta Mosquera",
+      "l": "Sala 3"
+     }
+    ]
+   ],
+   "2027-01-25": [
+    [
+     "07:30",
+     "17:30",
+     {
+      "t": "fuera de servicio  · Enercis Cuesta Mosquera",
+      "l": "Sala 3"
+     }
+    ]
+   ],
+   "2027-01-26": [
+    [
+     "07:30",
+     "17:30",
+     {
+      "t": "fuera de servicio  · Enercis cuesta Mosquera",
+      "l": "Sala 3"
+     }
+    ]
+   ],
+   "2027-01-27": [
+    [
+     "07:30",
+     "17:30",
+     {
+      "t": "Fuera de servicio  · Enercis Cuesta Mosquera",
+      "l": "Sala 3"
+     }
+    ]
+   ],
+   "2027-01-28": [
+    [
+     "07:30",
+     "17:30",
+     {
+      "t": "fuera de servicio  · Enercis Cuesta Mosquera",
+      "l": "Sala 3"
+     }
+    ]
+   ],
+   "2027-01-29": [
+    [
+     "07:30",
+     "17:30",
+     {
+      "t": "Fuera de servicio  · Enercis Cuesta Mosquera",
+      "l": "Sala 3"
+     }
+    ]
+   ],
    "2027-02-01": [],
    "2027-02-02": [],
    "2027-02-03": [],
