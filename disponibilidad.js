@@ -11,7 +11,7 @@
    datos en "ocupado", son los de la última lectura buena del mismo día. */
 window.DISPONIBILIDAD = {
  "verificado": "2026-12-11",
- "actualizado": "2026-12-11T09:36:45-05:00",
+ "actualizado": "2026-12-11T09:44:18-05:00",
  "avisado": null,
  "dias": [
   "2026-12-07",
@@ -1786,6 +1786,14 @@ window.DISPONIBILIDAD = {
       "t": "Comite de seguimiento a contrato · Assiel Tobias Perez Romo",
       "l": "Sala 3"
      }
+    ],
+    [
+     "14:00",
+     "17:30",
+     {
+      "t": "Fuera de servicio  ·  Enercis cuesta",
+      "l": "Sala 3"
+     }
     ]
    ],
    "2026-12-15": [
@@ -2193,6 +2201,14 @@ window.DISPONIBILIDAD = {
      "12:00",
      {
       "t": "comite  de trabajo · MARIA ELENA MORALES HERNANDEZ",
+      "l": "Sala 5"
+     }
+    ],
+    [
+     "13:00",
+     "16:00",
+     {
+      "t": "EAD: Evaluación Expedientes. · Víctor Gonzlo Rendon S",
       "l": "Sala 5"
      }
     ]
