@@ -11,7 +11,7 @@
    datos en "ocupado", son los de la última lectura buena del mismo día. */
 window.DISPONIBILIDAD = {
  "verificado": "2026-12-11",
- "actualizado": "2026-12-11T10:44:10-05:00",
+ "actualizado": "2026-12-11T11:17:40-05:00",
  "avisado": null,
  "dias": [
   "2026-12-07",
@@ -360,6 +360,14 @@ window.DISPONIBILIDAD = {
       "t": "Mesa de gobernanza y gestión de recurso hídrico  · Maribel Duque",
       "l": "Salas 1 y 2",
       "k": "e"
+     }
+    ],
+    [
+     "14:00",
+     "16:00",
+     {
+      "t": "Avance de tablero  · Patricia Elena Giraldo",
+      "l": "Sala 1"
      }
     ]
    ],
