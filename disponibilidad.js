@@ -11,7 +11,7 @@
    datos en "ocupado", son los de la última lectura buena del mismo día. */
 window.DISPONIBILIDAD = {
  "verificado": "2026-12-11",
- "actualizado": "2026-12-11T14:25:18-05:00",
+ "actualizado": "2026-12-11T14:42:52-05:00",
  "avisado": null,
  "dias": [
   "2026-12-07",
@@ -2024,11 +2024,56 @@ window.DISPONIBILIDAD = {
      }
     ]
    ],
-   "2027-01-13": [],
-   "2027-01-14": [],
-   "2027-01-15": [],
-   "2027-01-18": [],
-   "2027-01-19": [],
+   "2027-01-13": [
+    [
+     "07:30",
+     "17:30",
+     {
+      "t": "fuera de servicio  · Enercis cuesta Mosquera",
+      "l": "Sala 3"
+     }
+    ]
+   ],
+   "2027-01-14": [
+    [
+     "07:30",
+     "17:30",
+     {
+      "t": "fuera de servicio  · Enercis cuesta Mosquera",
+      "l": "Sala 3"
+     }
+    ]
+   ],
+   "2027-01-15": [
+    [
+     "07:30",
+     "17:30",
+     {
+      "t": "fuera de servicio  · Enercis Cuesta Mosquera",
+      "l": "Sala 3"
+     }
+    ]
+   ],
+   "2027-01-18": [
+    [
+     "07:30",
+     "17:30",
+     {
+      "t": "fuera de servicio  · Enercis cuesta Mosquera",
+      "l": "Sala 3"
+     }
+    ]
+   ],
+   "2027-01-19": [
+    [
+     "07:30",
+     "17:30",
+     {
+      "t": "Fuera de servicio  · Enercis Cuesta Mosquera",
+      "l": "Sala 3"
+     }
+    ]
+   ],
    "2027-01-20": [],
    "2027-01-21": [],
    "2027-01-22": [],
