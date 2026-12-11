@@ -11,7 +11,7 @@
    datos en "ocupado", son los de la última lectura buena del mismo día. */
 window.DISPONIBILIDAD = {
  "verificado": "2026-12-11",
- "actualizado": "2026-12-11T11:46:02-05:00",
+ "actualizado": "2026-12-11T11:53:17-05:00",
  "avisado": null,
  "dias": [
   "2026-12-07",
@@ -445,7 +445,16 @@ window.DISPONIBILIDAD = {
      }
     ]
    ],
-   "2026-12-23": [],
+   "2026-12-23": [
+    [
+     "10:00",
+     "12:00",
+     {
+      "t": "Comité de seguimiento 4600103253 · LAURA LOPEZ",
+      "l": "Sala 1"
+     }
+    ]
+   ],
    "2026-12-24": [],
    "2026-12-28": [
     [
@@ -1913,16 +1922,7 @@ window.DISPONIBILIDAD = {
      }
     ]
    ],
-   "2026-12-23": [
-    [
-     "10:00",
-     "12:00",
-     {
-      "t": "Comité de seguimiento 4600103253 · LAURA LOPEZ",
-      "l": "Sala 3"
-     }
-    ]
-   ],
+   "2026-12-23": [],
    "2026-12-24": [],
    "2026-12-28": [],
    "2026-12-29": [],
