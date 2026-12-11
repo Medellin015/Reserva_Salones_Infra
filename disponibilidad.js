@@ -11,7 +11,7 @@
    datos en "ocupado", son los de la última lectura buena del mismo día. */
 window.DISPONIBILIDAD = {
  "verificado": "2026-12-11",
- "actualizado": "2026-12-11T10:09:30-05:00",
+ "actualizado": "2026-12-11T10:11:42-05:00",
  "avisado": null,
  "dias": [
   "2026-12-07",
@@ -1852,14 +1852,6 @@ window.DISPONIBILIDAD = {
      "12:00",
      {
       "t": "N/A · ENERCIS CUESTA",
-      "l": "Sala 3"
-     }
-    ],
-    [
-     "14:00",
-     "16:00",
-     {
-      "t": "COMITÉ CONTINGENCIAS 3 · David Alberto Hernández Parra",
       "l": "Sala 3"
      }
     ]
