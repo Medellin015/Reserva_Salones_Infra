@@ -11,7 +11,7 @@
    datos en "ocupado", son los de la última lectura buena del mismo día. */
 window.DISPONIBILIDAD = {
  "verificado": "2026-12-11",
- "actualizado": "2026-12-11T12:03:00-05:00",
+ "actualizado": "2026-12-11T13:44:00-05:00",
  "avisado": null,
  "dias": [
   "2026-12-07",
@@ -1857,14 +1857,6 @@ window.DISPONIBILIDAD = {
     ]
    ],
    "2026-12-16": [
-    [
-     "08:30",
-     "10:00",
-     {
-      "t": "Espacio de atención y consulta  · María José Mosquera Martínez",
-      "l": "Sala 3"
-     }
-    ],
     [
      "10:00",
      "12:00",
