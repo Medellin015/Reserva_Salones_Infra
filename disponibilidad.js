@@ -11,7 +11,7 @@
    datos en "ocupado", son los de la última lectura buena del mismo día. */
 window.DISPONIBILIDAD = {
  "verificado": "2026-12-11",
- "actualizado": "2026-12-11T14:51:59-05:00",
+ "actualizado": "2026-12-11T16:16:17-05:00",
  "avisado": null,
  "dias": [
   "2026-12-07",
@@ -1103,6 +1103,14 @@ window.DISPONIBILIDAD = {
       "t": "capacitación sistema de seguimiento PQR    · Ana Cristina Alzate",
       "l": "Salas 1 y 2"
      }
+    ],
+    [
+     "14:00",
+     "16:00",
+     {
+      "t": "comitE DE OBRA · LILIANA PATRICIA GARCIA GOMEZ",
+      "l": "Sala 2"
+     }
     ]
    ],
    "2026-12-15": [
@@ -1132,6 +1140,14 @@ window.DISPONIBILIDAD = {
       "t": "Comite tecnico proyectos PDTs · Monica Montoya",
       "l": "Sala 2"
      }
+    ],
+    [
+     "14:00",
+     "17:00",
+     {
+      "t": "COMITE DE OBRA · LILIANA PATRICIA GARCIA GOMEZ",
+      "l": "Sala 2"
+     }
     ]
    ],
    "2026-12-17": [],
@@ -1147,6 +1163,14 @@ window.DISPONIBILIDAD = {
    ],
    "2026-12-21": [],
    "2026-12-22": [
+    [
+     "07:30",
+     "09:00",
+     {
+      "t": "Comité de obra · LILIANA PATRICIA GARCIA GOMEZ",
+      "l": "Sala 2"
+     }
+    ],
     [
      "09:00",
      "12:00",
