@@ -11,7 +11,7 @@
    datos en "ocupado", son los de la última lectura buena del mismo día. */
 window.DISPONIBILIDAD = {
  "verificado": "2026-12-11",
- "actualizado": "2026-12-11T10:26:20-05:00",
+ "actualizado": "2026-12-11T10:38:24-05:00",
  "avisado": null,
  "dias": [
   "2026-12-07",
@@ -1804,14 +1804,6 @@ window.DISPONIBILIDAD = {
     ]
    ],
    "2026-12-14": [
-    [
-     "08:00",
-     "12:00",
-     {
-      "t": "Comite de seguimiento a contrato · Assiel Tobias Perez Romo",
-      "l": "Sala 3"
-     }
-    ],
     [
      "14:00",
      "17:30",
