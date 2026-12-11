@@ -11,7 +11,7 @@
    datos en "ocupado", son los de la última lectura buena del mismo día. */
 window.DISPONIBILIDAD = {
  "verificado": "2026-12-11",
- "actualizado": "2026-12-11T09:55:41-05:00",
+ "actualizado": "2026-12-11T09:57:53-05:00",
  "avisado": null,
  "dias": [
   "2026-12-07",
@@ -1113,6 +1113,14 @@ window.DISPONIBILIDAD = {
    "2026-12-18": [],
    "2026-12-21": [],
    "2026-12-22": [
+    [
+     "09:00",
+     "12:00",
+     {
+      "t": "Revision necesidades barreras CAPRE - ICBF · Andree Uribe",
+      "l": "Sala 2"
+     }
+    ],
     [
      "14:00",
      "18:00",
