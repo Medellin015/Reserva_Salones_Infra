@@ -11,7 +11,7 @@
    datos en "ocupado", son los de la última lectura buena del mismo día. */
 window.DISPONIBILIDAD = {
  "verificado": "2026-12-11",
- "actualizado": "2026-12-11T06:00:56-05:00",
+ "actualizado": "2026-12-11T08:38:50-05:00",
  "avisado": null,
  "dias": [
   "2026-12-07",
@@ -1091,7 +1091,16 @@ window.DISPONIBILIDAD = {
      }
     ]
    ],
-   "2026-12-16": [],
+   "2026-12-16": [
+    [
+     "08:00",
+     "12:00",
+     {
+      "t": "Comite tecnico proyectos PDTs · Monica Montoya",
+      "l": "Sala 2"
+     }
+    ]
+   ],
    "2026-12-17": [],
    "2026-12-18": [],
    "2026-12-21": [],
@@ -1803,6 +1812,14 @@ window.DISPONIBILIDAD = {
      "10:00",
      {
       "t": "Espacio de atención y consulta  · María José Mosquera Martínez",
+      "l": "Sala 3"
+     }
+    ],
+    [
+     "14:00",
+     "16:00",
+     {
+      "t": "COMITÉ CONTINGENCIAS 3 · David Alberto Hernández Parra",
       "l": "Sala 3"
      }
     ]
