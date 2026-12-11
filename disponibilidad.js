@@ -11,7 +11,7 @@
    datos en "ocupado", son los de la última lectura buena del mismo día. */
 window.DISPONIBILIDAD = {
  "verificado": "2026-12-11",
- "actualizado": "2026-12-11T09:44:18-05:00",
+ "actualizado": "2026-12-11T09:52:04-05:00",
  "avisado": null,
  "dias": [
   "2026-12-07",
@@ -1810,14 +1810,6 @@ window.DISPONIBILIDAD = {
      "12:00",
      {
       "t": "CIERRE CONTRACTUAL PP 2026 · David Alberto Hernández Parra",
-      "l": "Sala 3"
-     }
-    ],
-    [
-     "13:00",
-     "16:00",
-     {
-      "t": "EAD: Evaluación en la aplicación de IA en la estructuración de expediente. · Víctor Gonzalo Rendón S.",
       "l": "Sala 3"
      }
     ]
