@@ -11,7 +11,7 @@
    datos en "ocupado", son los de la última lectura buena del mismo día. */
 window.DISPONIBILIDAD = {
  "verificado": "2026-12-11",
- "actualizado": "2026-12-11T09:54:14-05:00",
+ "actualizado": "2026-12-11T09:55:41-05:00",
  "avisado": null,
  "dias": [
   "2026-12-07",
@@ -2206,7 +2206,16 @@ window.DISPONIBILIDAD = {
      }
     ]
    ],
-   "2026-12-17": [],
+   "2026-12-17": [
+    [
+     "13:00",
+     "16:00",
+     {
+      "t": "EAD: Evaluación estado expediente. · Victor Gonzalo Rendon S.",
+      "l": "Sala 5"
+     }
+    ]
+   ],
    "2026-12-18": [],
    "2026-12-21": [],
    "2026-12-22": [
