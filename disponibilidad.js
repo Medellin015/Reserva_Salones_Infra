@@ -11,7 +11,7 @@
    datos en "ocupado", son los de la última lectura buena del mismo día. */
 window.DISPONIBILIDAD = {
  "verificado": "2026-12-11",
- "actualizado": "2026-12-11T09:57:53-05:00",
+ "actualizado": "2026-12-11T10:01:37-05:00",
  "avisado": null,
  "dias": [
   "2026-12-07",
@@ -1818,6 +1818,14 @@ window.DISPONIBILIDAD = {
      "12:00",
      {
       "t": "CIERRE CONTRACTUAL PP 2026 · David Alberto Hernández Parra",
+      "l": "Sala 3"
+     }
+    ],
+    [
+     "13:00",
+     "17:30",
+     {
+      "t": "fuera de servicio  · enercis cuesta",
       "l": "Sala 3"
      }
     ]
