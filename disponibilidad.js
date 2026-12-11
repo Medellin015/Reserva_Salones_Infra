@@ -11,7 +11,7 @@
    datos en "ocupado", son los de la última lectura buena del mismo día. */
 window.DISPONIBILIDAD = {
  "verificado": "2026-12-11",
- "actualizado": "2026-12-11T11:17:40-05:00",
+ "actualizado": "2026-12-11T11:21:24-05:00",
  "avisado": null,
  "dias": [
   "2026-12-07",
@@ -1830,14 +1830,6 @@ window.DISPONIBILIDAD = {
     ]
    ],
    "2026-12-15": [
-    [
-     "08:30",
-     "10:30",
-     {
-      "t": "Seguimiento contrato ciloparqueaderos · Wilfrido Jose Ascendra Aroachan",
-      "l": "Sala 3"
-     }
-    ],
     [
      "10:30",
      "12:00",
