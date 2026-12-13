@@ -10,14 +10,10 @@
    errores: salas cuyo calendario no se pudo leer en la última ejecución; si conservan
    datos en "ocupado", son los de la última lectura buena del mismo día. */
 window.DISPONIBILIDAD = {
- "verificado": "2026-12-11",
- "actualizado": "2026-12-11T16:16:17-05:00",
+ "verificado": "2026-12-13",
+ "actualizado": "2026-12-13T06:44:09-05:00",
  "avisado": null,
  "dias": [
-  "2026-12-07",
-  "2026-12-09",
-  "2026-12-10",
-  "2026-12-11",
   "2026-12-14",
   "2026-12-15",
   "2026-12-16",
@@ -257,7 +253,6 @@ window.DISPONIBILIDAD = {
   "2027-11-30"
  ],
  "festivos": [
-  "2026-12-08",
   "2026-12-25",
   "2027-01-01",
   "2027-01-11",
@@ -276,56 +271,6 @@ window.DISPONIBILIDAD = {
  ],
  "ocupado": {
   "Sala 1": {
-   "2026-12-07": [],
-   "2026-12-09": [
-    [
-     "08:00",
-     "10:00",
-     {
-      "t": "Comité de seguimiento · Juan Camilo Patiño Amortegui",
-      "l": "Sala 1"
-     }
-    ],
-    [
-     "10:00",
-     "12:00",
-     {
-      "t": "Capacitación unidad de Ejecución de Proyectos - Proceso de PQRSD · Ana Cristina Alzate Serna",
-      "l": "Salas 1 y 2"
-     }
-    ],
-    [
-     "14:00",
-     "18:00",
-     {
-      "t": "Reserva · Luisa Fernanda Bedoya Rojas",
-      "l": "Salas 1 y 2",
-      "k": "i"
-     }
-    ]
-   ],
-   "2026-12-10": [
-    [
-     "08:00",
-     "17:00",
-     {
-      "t": "Reserva · Deiby Valencia Salgado",
-      "l": "Sala 1",
-      "k": "i"
-     }
-    ]
-   ],
-   "2026-12-11": [
-    [
-     "08:00",
-     "17:00",
-     {
-      "t": "Reserva · Deiby Valencia Salgado",
-      "l": "Sala 1",
-      "k": "i"
-     }
-    ]
-   ],
    "2026-12-14": [
     [
      "08:00",
@@ -1047,46 +992,6 @@ window.DISPONIBILIDAD = {
    "2027-11-30": []
   },
   "Sala 2": {
-   "2026-12-07": [],
-   "2026-12-09": [
-    [
-     "10:00",
-     "12:00",
-     {
-      "t": "Capacitación unidad de Ejecución de Proyectos - Proceso de PQRSD · Ana Cristina Alzate Serna",
-      "l": "Salas 1 y 2"
-     }
-    ],
-    [
-     "14:00",
-     "18:00",
-     {
-      "t": "Reserva · Luisa Fernanda Bedoya Rojas",
-      "l": "Salas 1 y 2",
-      "k": "i"
-     }
-    ]
-   ],
-   "2026-12-10": [
-    [
-     "07:30",
-     "17:30",
-     {
-      "t": "Feria de emprendimiento  · Paula Andrea Bedoya",
-      "l": "Sala 2"
-     }
-    ]
-   ],
-   "2026-12-11": [
-    [
-     "08:00",
-     "12:00",
-     {
-      "t": "REVISION DISEÑO VIAL CONTRATO No 4600108587 de 2026 · LILIANA PATRICIA GARCIA GOMEZ",
-      "l": "Sala 2"
-     }
-    ]
-   ],
    "2026-12-14": [
     [
      "08:00",
@@ -1102,14 +1007,6 @@ window.DISPONIBILIDAD = {
      {
       "t": "capacitación sistema de seguimiento PQR    · Ana Cristina Alzate",
       "l": "Salas 1 y 2"
-     }
-    ],
-    [
-     "14:00",
-     "16:00",
-     {
-      "t": "comitE DE OBRA · LILIANA PATRICIA GARCIA GOMEZ",
-      "l": "Sala 2"
      }
     ]
    ],
@@ -1773,77 +1670,6 @@ window.DISPONIBILIDAD = {
    "2027-11-30": []
   },
   "Sala 3": {
-   "2026-12-07": [],
-   "2026-12-09": [
-    [
-     "08:00",
-     "10:00",
-     {
-      "t": "Comite a seguimiento de contrato · Assiel tobias Pérez Romo",
-      "l": "Sala 3"
-     }
-    ],
-    [
-     "10:00",
-     "12:00",
-     {
-      "t": "comité de seguimiento cto 4600103253 · LAURA LOPEZ",
-      "l": "Sala 3"
-     }
-    ],
-    [
-     "14:00",
-     "17:00",
-     {
-      "t": "Reunión · Anyi Higuera",
-      "l": "Sala 3"
-     }
-    ]
-   ],
-   "2026-12-10": [
-    [
-     "08:30",
-     "10:00",
-     {
-      "t": "Espacio de atención y consulta  · María José Mosquera Martínez",
-      "l": "Sala 3"
-     }
-    ],
-    [
-     "10:00",
-     "11:30",
-     {
-      "t": "Inducción nuevos contratistas  · Jessica Carmona",
-      "l": "Sala 3"
-     }
-    ],
-    [
-     "13:00",
-     "16:00",
-     {
-      "t": "EAD: Evaluación de expedientes · Víctor Gonzalo Rendón Santamaría",
-      "l": "Sala 3"
-     }
-    ]
-   ],
-   "2026-12-11": [
-    [
-     "09:00",
-     "10:30",
-     {
-      "t": "Mesa de trabajo siclo tuta  · Brenda Montes",
-      "l": "Sala 3"
-     }
-    ],
-    [
-     "14:00",
-     "17:30",
-     {
-      "t": "N/A · Enercis cuesta Mosquera",
-      "l": "Sala 3"
-     }
-    ]
-   ],
    "2026-12-14": [
     [
      "07:30",
@@ -2385,54 +2211,6 @@ window.DISPONIBILIDAD = {
    "2027-11-30": []
   },
   "Sala 5": {
-   "2026-12-07": [],
-   "2026-12-09": [
-    [
-     "08:00",
-     "17:00",
-     {
-      "t": "Reserva · Deiby Valencia Salgado",
-      "l": "Sala 5",
-      "k": "i"
-     }
-    ]
-   ],
-   "2026-12-10": [
-    [
-     "08:00",
-     "10:00",
-     {
-      "t": "Reunión componente vial y seguimiento a contrato de seguimiento No 4600108587 de 2026 · LILIANA PATRICIA GARCIA GOMEZ",
-      "l": "Sala 5"
-     }
-    ],
-    [
-     "10:00",
-     "12:00",
-     {
-      "t": "Comité de seguimiento cto 4600108611 · LAURA LOPEZ",
-      "l": "Sala 5"
-     }
-    ],
-    [
-     "14:00",
-     "17:00",
-     {
-      "t": "Comité de Silvicultura · Anyi Higuera",
-      "l": "Sala 5"
-     }
-    ]
-   ],
-   "2026-12-11": [
-    [
-     "14:00",
-     "17:00",
-     {
-      "t": "Reunión Ambiental · Anyi Higuera",
-      "l": "Sala 5"
-     }
-    ]
-   ],
    "2026-12-14": [
     [
      "08:00",
