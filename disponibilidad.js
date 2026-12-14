@@ -11,7 +11,7 @@
    datos en "ocupado", son los de la última lectura buena del mismo día. */
 window.DISPONIBILIDAD = {
  "verificado": "2026-12-14",
- "actualizado": "2026-12-14T11:09:21-05:00",
+ "actualizado": "2026-12-14T14:12:09-05:00",
  "avisado": null,
  "dias": [
   "2026-12-14",
@@ -1015,6 +1015,14 @@ window.DISPONIBILIDAD = {
      {
       "t": "capacitación sistema de seguimiento PQR    · Ana Cristina Alzate",
       "l": "Salas 1 y 2"
+     }
+    ],
+    [
+     "14:00",
+     "17:00",
+     {
+      "t": "Gestión de la información  · Brenda Monte",
+      "l": "Sala 2 (registro)"
      }
     ]
    ],
