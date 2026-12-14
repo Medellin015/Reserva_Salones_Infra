@@ -11,7 +11,7 @@
    datos en "ocupado", son los de la última lectura buena del mismo día. */
 window.DISPONIBILIDAD = {
  "verificado": "2026-12-14",
- "actualizado": "2026-12-14T09:33:39-05:00",
+ "actualizado": "2026-12-14T11:01:02-05:00",
  "avisado": null,
  "dias": [
   "2026-12-14",
@@ -1055,7 +1055,16 @@ window.DISPONIBILIDAD = {
      }
     ]
    ],
-   "2026-12-17": [],
+   "2026-12-17": [
+    [
+     "08:00",
+     "10:00",
+     {
+      "t": "SOCIALIZACIÓN  BO SOCIOAMBIENTAL  · JOVAN GUERRA",
+      "l": "Sala 2"
+     }
+    ]
+   ],
    "2026-12-18": [
     [
      "08:00",
