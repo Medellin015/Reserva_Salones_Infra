@@ -11,7 +11,7 @@
    datos en "ocupado", son los de la última lectura buena del mismo día. */
 window.DISPONIBILIDAD = {
  "verificado": "2026-12-14",
- "actualizado": "2026-12-14T06:00:57-05:00",
+ "actualizado": "2026-12-14T09:33:39-05:00",
  "avisado": null,
  "dias": [
   "2026-12-14",
@@ -317,6 +317,14 @@ window.DISPONIBILIDAD = {
     ]
    ],
    "2026-12-16": [
+    [
+     "07:30",
+     "09:00",
+     {
+      "t": "Contratos 4600108930 de 2026 · MARIA FERNANDA URIBE PEREZ",
+      "l": "Sala 1"
+     }
+    ],
     [
      "09:00",
      "12:00",
