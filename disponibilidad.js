@@ -11,7 +11,7 @@
    datos en "ocupado", son los de la última lectura buena del mismo día. */
 window.DISPONIBILIDAD = {
  "verificado": "2026-12-14",
- "actualizado": "2026-12-14T11:01:02-05:00",
+ "actualizado": "2026-12-14T11:09:21-05:00",
  "avisado": null,
  "dias": [
   "2026-12-14",
@@ -2275,6 +2275,14 @@ window.DISPONIBILIDAD = {
     ]
    ],
    "2026-12-17": [
+    [
+     "08:00",
+     "11:00",
+     {
+      "t": "Comite de Seguimiento a contrato  · Assiel Perez",
+      "l": "Sala 5"
+     }
+    ],
     [
      "13:00",
      "16:00",
