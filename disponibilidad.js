@@ -10,8 +10,8 @@
    errores: salas cuyo calendario no se pudo leer en la última ejecución; si conservan
    datos en "ocupado", son los de la última lectura buena del mismo día. */
 window.DISPONIBILIDAD = {
- "verificado": "2026-12-13",
- "actualizado": "2026-12-13T06:44:09-05:00",
+ "verificado": "2026-12-14",
+ "actualizado": "2026-12-14T06:00:57-05:00",
  "avisado": null,
  "dias": [
   "2026-12-14",
