@@ -11,7 +11,7 @@
    datos en "ocupado", son los de la última lectura buena del mismo día. */
 window.DISPONIBILIDAD = {
  "verificado": "2026-12-15",
- "actualizado": "2026-12-15T08:11:28-05:00",
+ "actualizado": "2026-12-15T08:50:30-05:00",
  "avisado": null,
  "dias": [
   "2026-12-14",
@@ -1026,6 +1026,14 @@ window.DISPONIBILIDAD = {
     ]
    ],
    "2026-12-15": [
+    [
+     "09:00",
+     "10:00",
+     {
+      "t": "contracto  · Karen",
+      "l": "Sala 2"
+     }
+    ],
     [
      "14:00",
      "16:30",
