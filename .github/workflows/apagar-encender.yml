@@ -1,0 +1,161 @@
+# =============================================================================
+#  APAGAR O ENCENDER LA PÁGINA — https://salas-piso9-med.web.app
+#  Se corre a mano: Actions → «Apagar o encender la página» → «Run workflow»,
+#  y se elige «apagar» o «encender».
+#
+#  Apagar:
+#    1. Pausa «Actualizar disponibilidad» (lo deshabilita): cada vez que sube
+#       datos nuevos vuelve a publicar la página, y eso la encendería. Espera a
+#       que terminen las ejecuciones de ese flujo que ya estaban en curso.
+#    2. Publica en Firebase Hosting una versión de apagado (scripts/hosting.js
+#       apagar): la dirección deja de mostrar la página. Comprueba que ya no
+#       se ve.
+#  Encender:
+#    1. Reanuda «Actualizar disponibilidad».
+#    2. Vuelve a publicar la página con «Publicar aplicación».
+#    3. Corre una vez «Actualizar disponibilidad» para poner los datos al día.
+#
+#  Mientras la página está apagada, un cambio en sus archivos que llegue a
+#  main la vuelve a publicar (eso dispara «Publicar aplicación»).
+#  Credencial: la misma de «Publicar aplicación» (secreto
+#  FIREBASE_SERVICE_ACCOUNT). El GITHUB_TOKEN solo pausa, reanuda y corre
+#  «Actualizar disponibilidad».
+# =============================================================================
+name: Apagar o encender la página
+
+on:
+  workflow_dispatch:
+    inputs:
+      accion:
+        description: '¿Qué hacer con la página?'
+        type: choice
+        options:
+          - apagar
+          - encender
+        required: true
+      motivo:
+        description: 'Motivo, al apagar (opcional; queda en el historial de Firebase Hosting)'
+        type: string
+        required: false
+
+permissions:
+  actions: write
+  contents: read
+
+# Una orden a la vez.
+concurrency:
+  group: apagar-encender
+  cancel-in-progress: false
+
+jobs:
+  pausar:
+    name: Pausar «Actualizar disponibilidad»
+    if: inputs.accion == 'apagar'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Deshabilitar el flujo de datos
+        run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/disponibilidad.yml/disable"
+
+      # Una ejecución que ya iba en curso podría publicar después de apagar.
+      - name: Esperar a que terminen las ejecuciones en curso
+        run: |
+          for i in $(seq 1 40); do
+            n=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/disponibilidad.yml/runs?per_page=20" \
+              --jq '[.workflow_runs[] | select(.status != "completed")] | length')
+            if [ "$n" = "0" ]; then
+              echo "No queda ninguna ejecución de «Actualizar disponibilidad» en curso."
+              exit 0
+            fi
+            echo "Quedan $n ejecuciones de «Actualizar disponibilidad» en curso; espero 15 segundos."
+            sleep 15
+          done
+          echo "::error title=No apagué la página::Después de 10 minutos seguía habiendo ejecuciones de «Actualizar disponibilidad» en curso. El flujo de datos quedó pausado; corra de nuevo «apagar» o, para volver a como estaba, «encender»."
+          exit 1
+
+  apagar:
+    name: Apagar la página
+    needs: pausar
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    # La misma fila que «Publicar aplicación»: no apaga en medio de una publicación.
+    concurrency:
+      group: publicar-aplicacion
+      cancel-in-progress: false
+    steps:
+      - name: Descargar el repositorio
+        uses: actions/checkout@v5
+        with:
+          ref: main
+          persist-credentials: false
+
+      - name: Preparar Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+
+      # El motivo va por variable de entorno, nunca pegado en el comando.
+      - name: Apagar en Firebase Hosting
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          MOTIVO: ${{ inputs.motivo }}
+        run: |
+          node scripts/hosting.js apagar salas-piso9-med "Apagado a mano${MOTIVO:+: $MOTIVO}"
+          node scripts/hosting.js estado salas-piso9-med
+
+      - name: Comprobar que la página ya no se ve
+        run: |
+          for i in $(seq 1 12); do
+            codigo=$(curl -s -o pagina.html -w '%{http_code}' "https://salas-piso9-med.web.app/?apagada=$(date +%s)") || codigo=000
+            if [ "$codigo" != "000" ] && ! grep -q 'Salas de reunión del piso 9' pagina.html; then
+              echo "La dirección ya no muestra la página (HTTP $codigo)."
+              exit 0
+            fi
+            echo "Intento $i: la página todavía se ve o no respondió (HTTP $codigo); espero 10 segundos."
+            sleep 10
+          done
+          echo "::warning title=La dirección todavía la muestra::Firebase Hosting quedó apagado, pero a los 2 minutos la dirección seguía mostrando la página. Revise en unos minutos."
+
+      - name: Resumen
+        if: always()
+        run: |
+          if [ "${{ job.status }}" = "success" ]; then
+            echo "### Página apagada" >> $GITHUB_STEP_SUMMARY
+            echo "«Actualizar disponibilidad» quedó pausado. Para volver a encenderla: este mismo flujo con «encender»." >> $GITHUB_STEP_SUMMARY
+          else
+            echo "### No se pudo apagar la página" >> $GITHUB_STEP_SUMMARY
+            echo "«Actualizar disponibilidad» quedó pausado. Revise el paso que falló; para volver a como estaba, corra este flujo con «encender»." >> $GITHUB_STEP_SUMMARY
+          fi
+
+  reanudar:
+    name: Reanudar «Actualizar disponibilidad»
+    if: inputs.accion == 'encender'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Habilitar el flujo de datos
+        run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/disponibilidad.yml/enable"
+
+  encender:
+    name: Encender la página
+    needs: reanudar
+    permissions:
+      contents: read
+    uses: ./.github/workflows/publicar-aplicacion.yml
+    secrets:
+      FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+
+  ponerse-al-dia:
+    name: Poner los datos al día
+    needs: encender
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Correr «Actualizar disponibilidad» una vez
+        run: gh api -X POST "repos/$GITHUB_REPOSITORY/actions/workflows/disponibilidad.yml/dispatches" -f ref=main

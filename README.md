@@ -26,6 +26,7 @@ un botón hacia la nueva (ver "Dirección anterior").
 | `scripts/actualizar-disponibilidad.js` | Lee los calendarios publicados (ICS) y escribe `disponibilidad.js`. |
 | `scripts/publicar-disponibilidad.sh` | Corre el script anterior y hace commit de `disponibilidad.js` y `uso.js` si cambiaron. |
 | `.github/workflows/disponibilidad.yml` | Tarea programada de GitHub que corre ese script. |
+| `.github/workflows/apagar-encender.yml` | Apaga o enciende la página a mano, desde la pestaña Actions (ver "Apagar la página por un momento"). |
 | `docs/correo-anuncio.html` | Correo que anuncia la página, con formato. No hace parte de la página: se abre en el navegador, se copia todo y se pega en un mensaje nuevo de Outlook. |
 | `github-pages/` | Página de la dirección anterior (GitHub Pages): solo un botón hacia la nueva. Sale en la raíz y como `404.html`. |
 | `_config.yml` | Lo que GitHub Pages deja por fuera: toda la página, sus datos, la documentación y los scripts. |
@@ -433,6 +434,30 @@ lugar en la dirección nueva, con su `?consulta` y su `#ancla`: un enlace viejo 
 GitHub Pages ya no publica la página ni sus datos: `_config.yml` los excluye y deja solo la
 tarjeta y el logo que usa. Firebase Hosting no publica `github-pages/`, porque no está en la
 lista permitida, y la verificación de "Publicar aplicación" lo comprueba.
+
+## Apagar la página por un momento
+
+Para apagar la dirección https://salas-piso9-med.web.app y volver a encenderla:
+
+1. En GitHub, pestaña Actions → "Apagar o encender la página" → "Run workflow".
+2. En "¿Qué hacer con la página?" elija `apagar` o `encender`. Al apagar puede escribir un
+   motivo, que queda en el historial de Firebase Hosting.
+3. Pulse "Run workflow". Tarda uno o dos minutos y el resumen de la ejecución dice cómo quedó.
+
+Al apagar, el flujo pausa "Actualizar disponibilidad", porque cada vez que sube datos nuevos
+vuelve a publicar la página y la encendería. Espera a que terminen las ejecuciones que iban en
+curso y publica en Firebase Hosting una versión de apagado (`scripts/hosting.js apagar`):
+quien abra la dirección, también desde el botón de la dirección anterior, ve el aviso de
+Firebase de que el sitio no existe. El formulario, los flujos de Power Automate y los correos
+siguen funcionando; solo deja de verse la página.
+
+Al encender, reanuda "Actualizar disponibilidad", vuelve a publicar la página con "Publicar
+aplicación" y corre una lectura para poner los datos al día. Mientras estuvo apagada no se
+leyeron los calendarios; la primera lectura recupera lo que falte, también en el historial de
+los indicadores, para los días que Outlook todavía publica.
+
+Mientras está apagada, un cambio en los archivos de la página que llegue a main la vuelve a
+publicar.
 
 ## Actualizar los flujos de Power Automate
 
