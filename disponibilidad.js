@@ -11,7 +11,7 @@
    datos en "ocupado", son los de la última lectura buena del mismo día. */
 window.DISPONIBILIDAD = {
  "verificado": "2026-12-15",
- "actualizado": "2026-12-15T08:50:30-05:00",
+ "actualizado": "2026-12-15T11:01:43-05:00",
  "avisado": null,
  "dias": [
   "2026-12-14",
@@ -1032,6 +1032,14 @@ window.DISPONIBILIDAD = {
      {
       "t": "contracto  · Karen",
       "l": "Sala 2"
+     }
+    ],
+    [
+     "11:00",
+     "12:30",
+     {
+      "t": "Rotura e inteligencia artificial   · Gabriel Cardona",
+      "l": "Sala 2 (registro)"
      }
     ],
     [
@@ -2306,6 +2314,14 @@ window.DISPONIBILIDAD = {
      "12:00",
      {
       "t": "Seguimiento Gerencial Proyecto Metro del a 80 · Luisa Fernanda Bedoya Rojas",
+      "l": "Sala 5"
+     }
+    ],
+    [
+     "13:00",
+     "16:00",
+     {
+      "t": "EAD: Evaluación de Expedientes · Víctor Gonzalo Rendón S.",
       "l": "Sala 5"
      }
     ]
