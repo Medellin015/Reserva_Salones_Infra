@@ -3,6 +3,11 @@
 #  Se corre a mano: Actions → «Apagar o encender la página» → «Run workflow»,
 #  y se elige «apagar» o «encender».
 #
+#  La página vive en VisorSIF y esta dirección solo lleva allá: lo que se apaga
+#  aquí es esa redirección. Para volver a publicarla corra «Publicar aplicación»,
+#  NO «encender», que además reanuda «Actualizar disponibilidad», deshabilitado a
+#  propósito. «Encender» solo sirve si se vuelve a la página anterior.
+#
 #  Apagar:
 #    1. Pausa «Actualizar disponibilidad» (lo deshabilita): cada vez que sube
 #       datos nuevos vuelve a publicar la página, y eso la encendería. Espera a
@@ -15,8 +20,9 @@
 #    2. Vuelve a publicar la página con «Publicar aplicación».
 #    3. Corre una vez «Actualizar disponibilidad» para poner los datos al día.
 #
-#  Mientras la página está apagada, un cambio en sus archivos que llegue a
-#  main la vuelve a publicar (eso dispara «Publicar aplicación»).
+#  Mientras está apagada, un cambio en la configuración de Firebase o en los
+#  scripts de publicación que llegue a main la vuelve a publicar (eso dispara
+#  «Publicar aplicación»).
 #  Credencial: la misma de «Publicar aplicación» (secreto
 #  FIREBASE_SERVICE_ACCOUNT). El GITHUB_TOKEN solo pausa, reanuda y corre
 #  «Actualizar disponibilidad».
@@ -27,7 +33,7 @@ on:
   workflow_dispatch:
     inputs:
       accion:
-        description: '¿Qué hacer con la página?'
+        description: '¿Qué hacer con la página? («encender» reactiva «Actualizar disponibilidad», que debe seguir deshabilitado)'
         type: choice
         options:
           - apagar
@@ -56,8 +62,15 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
     steps:
+      # Lo normal es que ya esté deshabilitado: entonces no hay nada que pausar.
       - name: Deshabilitar el flujo de datos
-        run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/disponibilidad.yml/disable"
+        run: |
+          estado=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/disponibilidad.yml" --jq .state)
+          if [ "$estado" = "active" ]; then
+            gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/disponibilidad.yml/disable"
+          else
+            echo "«Actualizar disponibilidad» ya estaba deshabilitado ($estado)."
+          fi
 
       # Una ejecución que ya iba en curso podría publicar después de apagar.
       - name: Esperar a que terminen las ejecuciones en curso
@@ -72,7 +85,7 @@ jobs:
             echo "Quedan $n ejecuciones de «Actualizar disponibilidad» en curso; espero 15 segundos."
             sleep 15
           done
-          echo "::error title=No apagué la página::Después de 10 minutos seguía habiendo ejecuciones de «Actualizar disponibilidad» en curso. El flujo de datos quedó pausado; corra de nuevo «apagar» o, para volver a como estaba, «encender»."
+          echo "::error title=No apagué la página::Después de 10 minutos seguía habiendo ejecuciones de «Actualizar disponibilidad» en curso. El flujo de datos quedó pausado; corra de nuevo «apagar»."
           exit 1
 
   apagar:
@@ -109,8 +122,8 @@ jobs:
         run: |
           for i in $(seq 1 12); do
             codigo=$(curl -s -o pagina.html -w '%{http_code}' "https://salas-piso9-med.web.app/?apagada=$(date +%s)") || codigo=000
-            if [ "$codigo" != "000" ] && ! grep -q 'Salas de reunión del piso 9' pagina.html; then
-              echo "La dirección ya no muestra la página (HTTP $codigo)."
+            if [ "$codigo" != "000" ] && [ "$codigo" != "301" ] && ! grep -q 'Salas de reunión del piso 9' pagina.html; then
+              echo "La dirección ya no muestra la página ni lleva a la nueva (HTTP $codigo)."
               exit 0
             fi
             echo "Intento $i: la página todavía se ve o no respondió (HTTP $codigo); espero 10 segundos."
@@ -123,10 +136,10 @@ jobs:
         run: |
           if [ "${{ job.status }}" = "success" ]; then
             echo "### Página apagada" >> $GITHUB_STEP_SUMMARY
-            echo "«Actualizar disponibilidad» quedó pausado. Para volver a encenderla: este mismo flujo con «encender»." >> $GITHUB_STEP_SUMMARY
+            echo "«Actualizar disponibilidad» quedó pausado. Para que la dirección vuelva a llevar a VisorSIF: «Publicar aplicación»." >> $GITHUB_STEP_SUMMARY
           else
             echo "### No se pudo apagar la página" >> $GITHUB_STEP_SUMMARY
-            echo "«Actualizar disponibilidad» quedó pausado. Revise el paso que falló; para volver a como estaba, corra este flujo con «encender»." >> $GITHUB_STEP_SUMMARY
+            echo "«Actualizar disponibilidad» quedó pausado. Revise el paso que falló; para volver a como estaba, corra «Publicar aplicación»." >> $GITHUB_STEP_SUMMARY
           fi
 
   reanudar:

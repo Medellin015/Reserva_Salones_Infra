@@ -12,11 +12,10 @@ const assert = require('node:assert');
 const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
-const { archivosPublicables, LISTA_PERMITIDA } = require('../preparar-publicacion');
-const { rutasEsperadas } = require('../verificar-publicacion');
+const { archivosPublicables, PAGINA_ANTERIOR } = require('../preparar-publicacion');
+const { rutasEsperadas, NUEVA } = require('../verificar-publicacion');
 
 const RAIZ = path.join(__dirname, '..', '..');
-const NUEVA = 'https://salas-piso9-med.web.app/';
 const LOGO = 'logo-alcaldia-medellin.png';      // lo usa la página del botón: se sigue publicando aquí
 const leer = (rel) => fs.readFileSync(path.join(RAIZ, rel), 'utf8');
 
@@ -38,8 +37,8 @@ const cuerpo = (t) => t.replace(/^---\n[\s\S]*?\n---\n/, '');
 
 test('GitHub Pages no publica la página, sus datos, la documentación, la configuración ni los scripts', () => {
   const ex = excluidos();
-  for (const rel of LISTA_PERMITIDA.filter(f => f !== LOGO)) assert.ok(ex.includes(rel), `${rel} debe estar en «exclude» de _config.yml`);
-  for (const rel of ['README.md', 'docs', 'btn-centrado-1280.png', 'firebase.json', 'scripts', 'publicar']) assert.ok(ex.includes(rel), rel);
+  for (const rel of PAGINA_ANTERIOR.filter(f => f !== LOGO)) assert.ok(ex.includes(rel), `${rel} debe estar en «exclude» de _config.yml`);
+  for (const rel of ['README.md', 'docs', 'btn-centrado-1280.png', 'firebase.json', 'firebase-hosting', 'scripts', 'publicar']) assert.ok(ex.includes(rel), rel);
   assert.ok(!ex.includes('github-pages'), 'la página del botón sí se publica');
   assert.ok(!ex.includes(LOGO), 'el logo se sigue publicando: lo carga la página del botón');
   assert.ok(!/\{\{|\{%/.test(leer('_config.yml')));
@@ -70,7 +69,9 @@ test('la página del botón: raíz y 404 con el mismo contenido y un solo botón
   assert.match(html, /prefers-color-scheme: dark/, 'tema oscuro');
   assert.ok(html.includes('El aplicativo tiene una nueva dirección.'));
   assert.ok(html.includes('<h1>Salas Piso 9 CAM</h1>'));
-  assert.ok(html.includes('<p class="direccion">salas-piso9-med.web.app</p>'));
+  // La dirección escrita es la del botón, completa (va en tramos para que los renglones corten bien).
+  const escrita = /<p class="direccion">(.+)<\/p>/.exec(html)[1].replace(/<\/?span>/g, '');
+  assert.strictEqual('https://' + escrita, NUEVA);
   // El logo, con dirección completa: el 404 sale en cualquier profundidad de la ruta.
   assert.ok(html.includes(`src="https://medellin015.github.io/Reserva_Salones_Infra/${LOGO}"`));
   // Sin rutas relativas ni /Reserva_Salones_Infra/: solo https completo (y el ícono en línea).
@@ -94,9 +95,9 @@ test('un enlace viejo lleva al mismo lugar en la dirección nueva, con su ?consu
   assert.strictEqual(abrir('/Reserva_Salones_Infra/'), NUEVA);
   assert.strictEqual(abrir('/Reserva_Salones_Infra/#indicadores'), NUEVA + '#indicadores');
   assert.strictEqual(abrir('/Reserva_Salones_Infra/?a=1#indicadores'), NUEVA + '?a=1#indicadores');
-  assert.strictEqual(abrir('/Reserva_Salones_Infra/index.html#indicadores'), NUEVA + 'index.html#indicadores');
+  assert.strictEqual(abrir('/Reserva_Salones_Infra/index.html#indicadores'), NUEVA + '#indicadores');
   assert.strictEqual(abrir('/Reserva_Salones_Infra'), NUEVA);
-  // Cualquier otra ruta (lo que GitHub contesta con 404.html) lleva a la portada nueva.
+  // Cualquier otra ruta (lo que GitHub contesta con 404.html) lleva a la página nueva, sin más.
   assert.strictEqual(abrir('/Reserva_Salones_Infra/app.js?x=1'), NUEVA);
   assert.strictEqual(abrir('/Reserva_Salones_Infra/docs/correo-anuncio.html#a'), NUEVA);
   assert.strictEqual(abrir('/Reserva_Salones_Infra/carpeta/index.html'), NUEVA);
@@ -126,6 +127,6 @@ test('la página usa el tema que la persona eligió en la página anterior, sin 
 
 test('Firebase Hosting no publica la página del botón y la verificación lo revisa', () => {
   assert.ok(!archivosPublicables(RAIZ).some(f => f.startsWith('github-pages/')));
-  const { ocultas } = rutasEsperadas(RAIZ);
-  assert.ok(ocultas.includes('github-pages/index.html') && ocultas.includes('github-pages/404.html'));
+  const rutas = rutasEsperadas(RAIZ);
+  assert.ok(rutas.includes('github-pages/index.html') && rutas.includes('github-pages/404.html'));
 });

@@ -1,27 +1,30 @@
 # =============================================================================
-#  PUBLICACIÓN DE LA PÁGINA EN FIREBASE HOSTING
+#  PUBLICACIÓN DE LA REDIRECCIÓN A VISORSIF EN FIREBASE HOSTING
 #  Proyecto salas-piso9-med · sitio salas-piso9-med
 #  https://salas-piso9-med.web.app
 #
+#  La página vive en VisorSIF. Esta dirección, la anterior, solo lleva allá con
+#  un 301 desde cualquier ruta («redirects» de firebase.json).
+#
 #  Se dispara de tres formas:
-#    · al llegar a main un cambio en los archivos de la página, en la
-#      configuración de Firebase o en los scripts de publicación;
-#    · desde «Actualizar disponibilidad», cada vez que sube datos nuevos
-#      (disponibilidad.js o uso.js). Ese flujo los sube con el GITHUB_TOKEN, y
-#      GitHub no dispara otros flujos con esos push: por eso lo llama él;
+#    · al llegar a main un cambio en la configuración de Firebase, en la página
+#      de respaldo (firebase-hosting/) o en los scripts de publicación;
+#    · desde «Actualizar disponibilidad», cada vez que sube datos nuevos. Ese
+#      flujo está deshabilitado a propósito: VisorSIF lee los calendarios;
 #    · a mano, desde la pestaña Actions ("Run workflow").
 #  Publica siempre la cabeza de main del momento.
 #
 #  Publica la carpeta publicar/, que arma scripts/preparar-publicacion.js con
-#  una LISTA PERMITIDA: index.html, styles.css, config.js, app.js, los datos
-#  (disponibilidad.js y uso.js) y el logo. Nada más puede colarse: ni la
-#  documentación, ni la configuración, ni scripts/, ni lo que Actions deja en
-#  la carpeta de trabajo (como el archivo de credenciales gha-creds-*.json de
-#  la autenticación de Google).
+#  una LISTA PERMITIDA: solo la página de respaldo, con el enlace nuevo. Nada
+#  más puede colarse: ni la página anterior y sus datos, ni la documentación,
+#  ni la configuración, ni scripts/, ni lo que Actions deja en la carpeta de
+#  trabajo (como el archivo de credenciales gha-creds-*.json de la
+#  autenticación de Google).
 #  Después de publicar:
 #    · compara por la API los archivos publicados con la lista permitida y
-#      borra las versiones viejas que tengan archivos ajenos;
-#    · verifica en la dirección que lo permitido abra y lo demás no se vea
+#      borra las versiones viejas que tengan archivos ajenos (las de la página
+#      anterior se conservan);
+#    · verifica en la dirección que cualquier ruta lleve a VisorSIF
 #      (scripts/verificar-publicacion.js).
 #
 #  Si el sitio se apagó, correr este flujo lo vuelve a encender.
@@ -35,13 +38,7 @@ on:
   push:
     branches: [main]
     paths:
-      - 'index.html'
-      - 'styles.css'
-      - 'config.js'
-      - 'app.js'
-      - 'disponibilidad.js'
-      - 'uso.js'
-      - 'logo-alcaldia-medellin.png'
+      - 'firebase-hosting/index.html'
       - 'firebase.json'
       - '.firebaserc'
       - '.github/workflows/publicar-aplicacion.yml'
@@ -86,8 +83,8 @@ jobs:
         with:
           node-version: '22'
 
-      # Si la página empieza a cargar un archivo que no está en la lista
-      # permitida, las pruebas fallan aquí y sigue en línea la versión anterior.
+      # Si la redirección o la lista permitida quedan mal, las pruebas fallan
+      # aquí y sigue en línea la versión anterior.
       - name: Probar la lista permitida y los scripts
         run: node --test scripts/test/*.test.js
 
@@ -152,8 +149,8 @@ jobs:
         if: always()
         run: |
           if [ "${{ job.status }}" = "success" ]; then
-            echo "### Página publicada" >> $GITHUB_STEP_SUMMARY
-            echo "Dirección: ${{ steps.publicar.outputs.url }}" >> $GITHUB_STEP_SUMMARY
+            echo "### Redirección publicada" >> $GITHUB_STEP_SUMMARY
+            echo "${{ steps.publicar.outputs.url }} lleva a la página en VisorSIF." >> $GITHUB_STEP_SUMMARY
           else
             echo "### La publicación falló" >> $GITHUB_STEP_SUMMARY
             echo "Revise el registro del paso que falló. Si dice 403 o «permission», a la cuenta de servicio le falta un rol: el registro dice cuál." >> $GITHUB_STEP_SUMMARY

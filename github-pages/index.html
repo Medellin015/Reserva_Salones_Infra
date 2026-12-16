@@ -9,8 +9,8 @@ permalink: /
 <meta name="robots" content="noindex">
 <meta name="color-scheme" content="light dark">
 <title>Salas Piso 9 CAM · Nueva dirección</title>
-<meta name="description" content="La página de las salas de reunión del piso 9 del CAM La Alpujarra tiene una nueva dirección: salas-piso9-med.web.app">
-<link rel="canonical" href="https://salas-piso9-med.web.app/">
+<meta name="description" content="La página de las salas de reunión del piso 9 del CAM La Alpujarra ahora está en VisorSIF.">
+<link rel="canonical" href="https://ca-visorsif-frontend.happydesert-bc6f24d1.eastus2.azurecontainerapps.io/salas">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%2314B8CE'/%3E%3Ctext x='50' y='70' font-size='58' font-family='sans-serif' font-weight='700' fill='%23052A33' text-anchor='middle'%3E9%3C/text%3E%3C/svg%3E">
 <!-- El mismo tema que la persona eligió en la página anterior (misma clave que app.js).
      Solo se lee: esta página no guarda nada en el navegador. -->
@@ -18,11 +18,11 @@ permalink: /
 <style>
   /* ==========================================================================
      Dirección anterior de Salas Piso 9 CAM (GitHub Pages)
-     Solo muestra un botón hacia la dirección nueva (Firebase Hosting). La
-     misma página sale como 404.html: un enlace viejo a la página, con su
-     ?consulta y su #ancla (por ejemplo #indicadores), lleva a ese mismo lugar
-     en la dirección nueva. Colores, letra y logo son los de la aplicación,
-     sin fuentes ni librerías externas: abre igual en la red institucional.
+     Solo muestra un botón hacia la dirección nueva, en VisorSIF. La misma
+     página sale como 404.html: un enlace viejo a la página, con su ?consulta
+     y su #ancla (por ejemplo #indicadores), lleva a ese mismo lugar en la
+     dirección nueva. Colores, letra y logo son los de la página anterior, sin
+     fuentes ni librerías externas: abre igual en la red institucional.
      ========================================================================== */
   :root{
     --bg:#F4F8FA; --surface:#FFFFFF; --ink:#13232B; --muted:#53656F; --line:#D5E2E8;
@@ -83,6 +83,7 @@ permalink: /
   /* Que los renglones cortados queden parejos (sin una palabra sola al final) */
   h1,.sub,.aviso,.nota{text-wrap:balance}
   .direccion{margin:14px 0 0; font-family:var(--m); font-size:13.5px; color:var(--ink); overflow-wrap:anywhere}
+  .direccion span{display:inline-block}   /* la dirección es larga: solo se corta entre tramos */
   .nota{margin:6px 0 0; font-size:13px; color:var(--muted)}
   @keyframes aparecer{from{opacity:0; transform:translateY(10px)} to{opacity:1; transform:none}}
   @media (max-width:420px){ .tarjeta{padding:34px 22px 24px} h1{font-size:28px} }
@@ -96,19 +97,19 @@ permalink: /
     <h1>Salas Piso 9 CAM</h1>
     <p class="sub">Disponibilidad y reserva de las salas de reunión<br>Unidad Administrativa</p>
     <p class="aviso">El aplicativo tiene una nueva dirección.</p>
-    <a class="boton" id="ir" href="https://salas-piso9-med.web.app/">Ir a la nueva dirección <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg></a>
-    <p class="direccion">salas-piso9-med.web.app</p>
-    <p class="nota">Si tenía esta página en favoritos, guarde la nueva.</p>
+    <a class="boton" id="ir" href="https://ca-visorsif-frontend.happydesert-bc6f24d1.eastus2.azurecontainerapps.io/salas">Ir a la nueva dirección <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg></a>
+    <p class="direccion"><span>ca-visorsif-frontend.</span><span>happydesert-bc6f24d1.</span><span>eastus2.</span><span>azurecontainerapps.io/salas</span></p>
+    <p class="nota">Ahora está en VisorSIF. Si tenía esta página en favoritos, guarde la nueva.</p>
   </main>
   <script>
     (function () {
       /* Un enlace viejo lleva al mismo lugar en la dirección nueva, con su
          ?consulta y su #ancla. La aplicación es una sola página: la portada
-         (o index.html). Cualquier otra ruta va a la portada nueva. */
-      var NUEVA = 'https://salas-piso9-med.web.app/';
+         (o index.html). Cualquier otra ruta va a la página nueva, sin más. */
+      var NUEVA = 'https://ca-visorsif-frontend.happydesert-bc6f24d1.eastus2.azurecontainerapps.io/salas';
       var PAGINAS = ['', 'index.html'];
       var resto = location.pathname.replace(/^\/Reserva_Salones_Infra(\/|$)/, '');
-      if (PAGINAS.indexOf(resto) >= 0) document.getElementById('ir').href = NUEVA + resto + location.search + location.hash;
+      if (PAGINAS.indexOf(resto) >= 0) document.getElementById('ir').href = NUEVA + location.search + location.hash;
     })();
   </script>
 </body>

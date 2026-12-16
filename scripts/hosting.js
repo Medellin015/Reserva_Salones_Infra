@@ -10,9 +10,11 @@
      node scripts/hosting.js estado <sitio>          dice si el sitio está encendido
      node scripts/hosting.js revisar <sitio>         compara lo publicado con la lista
                                                      permitida y borra las versiones
-                                                     viejas que tengan archivos ajenos;
-                                                     si la versión en vivo tiene alguno,
-                                                     APAGA el sitio
+                                                     viejas que tengan archivos ajenos
+                                                     (las de la página anterior se
+                                                     conservan, para poder volver
+                                                     atrás); si la versión en vivo
+                                                     tiene alguno, APAGA el sitio
      node scripts/hosting.js apagar <sitio> [motivo] apaga el sitio
 
    La versión en vivo se lee del canal «live» del sitio, como hace
@@ -124,20 +126,21 @@ async function archivosDeVersion(token, nombreVersion, pedir) {
 
 /* Compara la versión en vivo con la lista permitida y borra las versiones
    VIEJAS que tengan algún archivo fuera de ella (por ejemplo, una credencial
-   o un registro que se hubiera colado). Devuelve las rutas encontradas, nunca
-   el contenido de los archivos. */
-async function revisarPublicado(token, sitio, permitido, pedir) {
-  const ajeno = (f) => !DE_HOSTING.has(f) && !permitido(f);
+   o un registro que se hubiera colado). Las viejas se comparan con
+   «permitidoAntes»: lo que se podía publicar en su momento. Devuelve las rutas
+   encontradas, nunca el contenido de los archivos. */
+async function revisarPublicado(token, sitio, permitido, pedir, permitidoAntes = permitido) {
+  const ajeno = (lista) => (f) => !DE_HOSTING.has(f) && !lista(f);
   const actual = await versionActual(token, sitio, pedir);
   const enActual = actual ? await archivosDeVersion(token, actual, pedir) : [];
-  const ajenosActual = enActual.filter(ajeno);
+  const ajenosActual = enActual.filter(ajeno(permitido));
   const revisadas = [];
   const borradas = [];
   const versiones = await todas(token, `${API}/sites/${encodeURIComponent(sitio)}/versions`, 'versions', pedir);
   for (const v of versiones) {
     if (!v.name || v.name === actual || v.status === 'DELETED' || v.status === 'ABANDONED') continue;
     const archivos = await archivosDeVersion(token, v.name, pedir);
-    const ajenos = archivos.filter(ajeno);
+    const ajenos = archivos.filter(ajeno(permitidoAntes));
     revisadas.push({ version: v.name, estado: v.status || '', archivos: archivos.length, ajenos: ajenos.length });
     if (!ajenos.length) continue;
     const r = await llamar(token, `${API}/${v.name}`, { method: 'DELETE' }, pedir);
@@ -165,8 +168,8 @@ if (require.main === module) {
     } else if (accion === 'estado') {
       console.log(`El sitio ${sitio} está ${await estadoSitio(token, sitio)}.`);
     } else if (accion === 'revisar') {
-      const { permitido } = require('./preparar-publicacion');
-      const r = await revisarPublicado(token, sitio, permitido);
+      const { permitido, permitidoAntes } = require('./preparar-publicacion');
+      const r = await revisarPublicado(token, sitio, permitido, fetch, permitidoAntes);
       // Solo rutas, cantidades y nombres de versión: nunca el contenido de un archivo.
       console.log(`Versión en vivo: ${r.actual || 'ninguna (sitio apagado o sin publicar)'} con ${r.publicados} archivos.`);
       console.log(`Otras versiones guardadas: ${r.revisadas.length}.`);

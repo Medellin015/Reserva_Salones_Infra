@@ -5,30 +5,38 @@
    Lo corre el flujo «Publicar aplicación» justo después de publicar:
      node scripts/verificar-publicacion.js https://salas-piso9-med.web.app
 
-   Revisa en la dirección publicada que:
-     · abran (HTTP 200) la portada y cada archivo de la lista permitida
-       (scripts/preparar-publicacion.js);
-     · NO se vea (HTTP 404) nada más del repositorio: los scripts, las pruebas,
-       la configuración (firebase.json, .firebaserc, _config.yml), la
-       documentación (README.md, docs/), .git y .github. La lista sale del
-       propio repositorio, así que un archivo nuevo queda revisado solo;
-     · la portada llegue con los encabezados de firebase.json: sin caché vieja
-       (no-cache) y con nosniff.
+   La página vive en VisorSIF: esta dirección, la anterior, solo lleva allá
+   («redirects» de firebase.json). Revisa en la dirección publicada que:
+     · redirijan (HTTP 301) a la página en VisorSIF la portada, los archivos de
+       la página anterior y todo lo demás del repositorio: los scripts, las
+       pruebas, la configuración (firebase.json, .firebaserc, _config.yml), la
+       documentación (README.md, docs/), .git y .github. Así nada se ve aquí. La
+       lista sale del propio repositorio, así que un archivo nuevo queda
+       revisado solo;
+     · la redirección conserve la ?consulta del enlace viejo (el #ancla no llega
+       al servidor: la conserva el navegador);
+     · llegue con los encabezados de firebase.json: con nosniff y sin caché
+       (no-cache). Un 301 guardado en el navegador seguiría llevando al destino
+       viejo si algún día cambia.
    Si algo falla, termina con error y lo anota en el resumen del flujo.
 
    Estructura del archivo:
-     1. Qué debe verse y qué no
+     1. Qué se revisa y a dónde debe llevar
      2. Revisión en la dirección publicada
      3. Línea de comandos
    ============================================================================ */
 
 const fs = require('fs');
 const path = require('path');
-const { archivosPublicables, permitido, DESTINO } = require('./preparar-publicacion');
+const { hosting } = require('../firebase.json');
+const { DESTINO } = require('./preparar-publicacion');
 
 const RAIZ = path.join(__dirname, '..');
 
-/* ===== 1. Qué debe verse y qué no ===== */
+/* ===== 1. Qué se revisa y a dónde debe llevar ===== */
+
+// La página en VisorSIF: el destino de la única redirección de firebase.json.
+const NUEVA = hosting.redirects[0].destination;
 
 // Carpetas que no son del repositorio: .git se revisa con rutas fijas,
 // node_modules no existe aquí y publicar/ es la copia que se acaba de subir.
@@ -72,21 +80,15 @@ const SIEMPRE_OCULTAS = [
 ];
 
 function rutasEsperadas(raiz = RAIZ) {
-  // La misma lista permitida con la que se arma publicar/.
-  const publicas = ['', ...archivosPublicables(raiz)];     // '' = la portada (index.html)
-  const ocultas = [...new Set([
-    ...archivosDelRepositorio(raiz).filter(rel => !permitido(rel)),
-    ...SIEMPRE_OCULTAS
-  ])].sort();
-  return { publicas, ocultas };
+  return [...new Set(['', ...archivosDelRepositorio(raiz), ...SIEMPRE_OCULTAS])].sort();     // '' = la portada
 }
 
 /* ===== 2. Revisión en la dirección publicada ===== */
 
 const espera = (ms) => new Promise(r => setTimeout(r, ms));
 
-async function pedirRuta(base, ruta, pedir, intentos = 3) {
-  const url = base.replace(/\/+$/, '') + '/' + ruta.split('/').map(encodeURIComponent).join('/');
+async function pedirRuta(base, ruta, consulta, pedir, intentos = 3) {
+  const url = base.replace(/\/+$/, '') + '/' + ruta.split('/').map(encodeURIComponent).join('/') + consulta;
   for (let i = 1; ; i++) {
     try {
       const r = await pedir(url, { redirect: 'manual' });
@@ -101,21 +103,21 @@ async function pedirRuta(base, ruta, pedir, intentos = 3) {
 
 async function verificar(base, rutas = rutasEsperadas(), pedir = fetch) {
   const fallas = [];
-  for (const ruta of rutas.publicas) {
-    const r = await pedirRuta(base, ruta, pedir);
-    if (r.estado !== 200) fallas.push(`/${ruta} debería abrir y respondió ${r.estado || r.error}`);
-    if (ruta === '' && r.estado === 200) {
+  const pedidas = [['', '?a=1'], ...rutas.map(ruta => [ruta, ''])];     // la portada, también con ?consulta
+  for (const [ruta, consulta] of pedidas) {
+    const r = await pedirRuta(base, ruta, consulta, pedir);
+    const destino = (r.encabezados && r.encabezados.get('location')) || '';
+    if (r.estado !== 301 || destino !== NUEVA + consulta) {
+      fallas.push(`/${ruta}${consulta} debería redirigir (301) a ${NUEVA}${consulta} y respondió ` +
+                  `${r.estado || r.error}${destino ? ' hacia ' + destino : ''}`);
+    } else if (ruta === '' && !consulta) {
       const cache = String(r.encabezados.get('cache-control') || '');
       const nosniff = String(r.encabezados.get('x-content-type-options') || '');
-      if (!/no-cache/i.test(cache)) fallas.push(`la portada llegó sin «no-cache» (Cache-Control: ${cache || 'vacío'})`);
-      if (!/nosniff/i.test(nosniff)) fallas.push('la portada llegó sin «X-Content-Type-Options: nosniff»');
+      if (!/no-cache/i.test(cache)) fallas.push(`la portada redirige sin «no-cache» (Cache-Control: ${cache || 'vacío'})`);
+      if (!/nosniff/i.test(nosniff)) fallas.push('la portada redirige sin «X-Content-Type-Options: nosniff»');
     }
   }
-  for (const ruta of rutas.ocultas) {
-    const r = await pedirRuta(base, ruta, pedir);
-    if (r.estado !== 404) fallas.push(`/${ruta} NO debería publicarse y respondió ${r.estado || r.error}`);
-  }
-  return { revisadas: rutas.publicas.length + rutas.ocultas.length, fallas };
+  return { revisadas: pedidas.length, fallas };
 }
 
 /* ===== 3. Línea de comandos ===== */
@@ -130,8 +132,7 @@ if (require.main === module) {
     const { revisadas, fallas } = await verificar(base, rutas);
     const resumen = [
       `### Verificación de ${base}`,
-      `- Abren: ${rutas.publicas.length} rutas (portada y lista permitida).`,
-      `- No se publican: ${rutas.ocultas.length} rutas (scripts, pruebas, configuración, documentación, .git y .github).`,
+      `- Deben redirigir a ${NUEVA}: ${rutas.length} rutas (portada, página anterior, scripts, pruebas, configuración, documentación, .git y .github).`,
       fallas.length ? `- **Fallas (${fallas.length}):**\n${fallas.map(f => `  - ${f}`).join('\n')}` : '- Todo en orden.'
     ].join('\n');
     console.log(resumen);
@@ -141,4 +142,4 @@ if (require.main === module) {
   })().catch(e => { console.error(e.message); process.exit(1); });
 }
 
-module.exports = { rutasEsperadas, verificar, archivosDelRepositorio };
+module.exports = { rutasEsperadas, verificar, archivosDelRepositorio, NUEVA };

@@ -33,6 +33,7 @@ test('apagar: primero pausa los datos y espera, después apaga en la fila de la 
   const pausar = trabajo('pausar');
   assert.match(pausar, /if: inputs\.accion == 'apagar'/);
   assert.match(pausar, /actions\/workflows\/disponibilidad\.yml\/disable/);
+  assert.match(pausar, /\[ "\$estado" = "active" \]/, 'solo si no estaba ya deshabilitado');
   assert.match(pausar, /select\(\.status != "completed"\)/, 'espera las ejecuciones en curso');
   const apagar = trabajo('apagar');
   assert.match(apagar, /needs: pausar/);
@@ -42,6 +43,7 @@ test('apagar: primero pausa los datos y espera, después apaga en la fila de la 
   assert.match(apagar, /FIREBASE_SERVICE_ACCOUNT: \$\{\{ secrets\.FIREBASE_SERVICE_ACCOUNT \}\}/);
   assert.match(apagar, /persist-credentials: false/);
   assert.match(apagar, /Salas de reunión del piso 9/, 'comprueba que la página ya no se ve');
+  assert.match(apagar, /\[ "\$codigo" != "301" \]/, 'y que la dirección ya no redirige');
 });
 
 test('el motivo nunca va pegado en un comando', () => {

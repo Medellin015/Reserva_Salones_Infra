@@ -1,7 +1,8 @@
 'use strict';
-/* Pruebas de la publicación en Firebase Hosting: el token de Google, la API de
-   Hosting, la lista permitida, la revisión de lo publicado, la verificación en
-   la dirección y el flujo «Publicar aplicación». Lo que publica GitHub Pages
+/* Pruebas de la publicación en Firebase Hosting, que solo lleva a la página en
+   VisorSIF: el token de Google, la API de Hosting, la redirección, la lista
+   permitida, la revisión de lo publicado, la verificación en la dirección y el
+   flujo «Publicar aplicación». Lo que publica GitHub Pages
    (la página del botón) lo revisa scripts/test/github-pages.test.js. No salen
    a internet: cada prueba usa un «fetch» simulado que responde como Google.
    Adaptadas del kit del traspaso (versión 2, ParticipacionLogistica).
@@ -17,10 +18,11 @@ const path = require('path');
 
 const { armarJWT, tokenDeAcceso } = require('../token-google');
 const { estadoSitio, apagarSitio, limitarVersiones, revisarPublicado } = require('../hosting');
-const { archivosPublicables, prepararPublicacion, permitido, LISTA_PERMITIDA } = require('../preparar-publicacion');
+const { archivosPublicables, prepararPublicacion, permitido, permitidoAntes, LISTA_PERMITIDA, PAGINA_ANTERIOR, ORIGEN } = require('../preparar-publicacion');
 const { rutasEsperadas, verificar } = require('../verificar-publicacion');
 
 const RAIZ = path.join(__dirname, '..', '..');
+const NUEVA = 'https://ca-visorsif-frontend.happydesert-bc6f24d1.eastus2.azurecontainerapps.io/salas';
 const leer = (rel) => fs.readFileSync(path.join(RAIZ, rel), 'utf8');
 
 /* ===== Utilidades ===== */
@@ -105,7 +107,7 @@ test('Hosting: estado, apagado con SITE_DISABLE y versiones guardadas', async ()
 
 /* ===== Configuración de Firebase Hosting ===== */
 
-test('firebase.json publica solo publicar/ en el sitio de la página, con los encabezados del kit', () => {
+test('firebase.json lleva cualquier ruta a VisorSIF con un 301 y publica solo publicar/, con los encabezados del kit', () => {
   const config = JSON.parse(leer('firebase.json'));
   const hosting = config.hosting;
   // Firebase publica SOLO la carpeta que arma la lista permitida, nunca la raíz:
@@ -114,13 +116,15 @@ test('firebase.json publica solo publicar/ en el sitio de la página, con los en
   assert.strictEqual(hosting.site, 'salas-piso9-med');
   for (const patron of ['**/.*', '**/.*/**', '**/node_modules/**', '**/*.md']) assert.ok(hosting.ignore.includes(patron), patron);
   const encabezados = hosting.headers.find(h => h.source === '**').headers.map(h => `${h.key}: ${h.value}`);
-  assert.ok(encabezados.includes('Cache-Control: no-cache'), 'la portada «/» también debe ir sin caché');
+  assert.ok(encabezados.includes('Cache-Control: no-cache'), 'un 301 guardado en el navegador seguiría llevando al destino viejo si cambia');
   assert.ok(encabezados.includes('X-Content-Type-Options: nosniff'));
   assert.ok(encabezados.includes('Referrer-Policy: strict-origin-when-cross-origin'));
   // Sin archivos de enlaces de apps móviles (.well-known/…): no hay apps.
   assert.strictEqual(hosting.appAssociation, 'NONE');
-  // Sin reescrituras: una ruta que no existe debe dar 404, no la portada.
-  assert.ok(!hosting.rewrites && !hosting.redirects);
+  // Una sola regla para todo el sitio, también para la portada. Firebase la aplica antes de
+  // buscar un archivo y agrega al destino la ?consulta; el #ancla la conserva el navegador.
+  assert.deepStrictEqual(hosting.redirects, [{ source: '**', destination: NUEVA, type: 301 }]);
+  assert.ok(!hosting.rewrites);
   // Solo Hosting: la página no usa Firestore, funciones ni otros servicios de Firebase.
   assert.deepStrictEqual(Object.keys(config), ['hosting']);
   const rc = JSON.parse(leer('.firebaserc'));
@@ -130,66 +134,34 @@ test('firebase.json publica solo publicar/ en el sitio de la página, con los en
 
 /* ===== Lista permitida ===== */
 
-// Rutas propias (relativas) de una lista de direcciones, sin «?v=» ni «#…».
-const propias = (lista) => lista
-  .filter(u => !/^(https?:)?\/\//.test(u) && !/^(#|mailto:|data:)/.test(u))
-  .map(u => u.split(/[?#]/)[0])
-  .map(u => (u === './' || u === '' ? 'index.html' : u.replace(/^\.\//, '')));
-
-test('la lista permitida cubre todo lo que carga la página y nada más', () => {
-  // Cada recurso propio de index.html (src/href relativos).
-  const html = leer('index.html');
-  const deIndex = propias([...html.matchAll(/\b(?:src|href)="([^"]+)"/g)].map(m => m[1]));
-  assert.deepStrictEqual([...new Set(deIndex)].sort(),
-    ['app.js', 'config.js', 'disponibilidad.js', 'logo-alcaldia-medellin.png', 'styles.css'],
-    'index.html carga sus estilos, el logo, la configuración, los datos y el código');
-  for (const u of deIndex) {
-    assert.ok(!u.startsWith('/'), `${u}: las rutas deben ser relativas`);
-    assert.ok(permitido(u), `${u} lo carga index.html y falta en la lista permitida`);
-  }
-  // Lo que app.js pide después: los datos con <script src> (disponibilidad.js cada 5 minutos y
-  // uso.js al abrir Indicadores), lo que vuelve a pedir el botón «Recargar» (ARCHIVOS_PAGINA) y
-  // cualquier fetch con una dirección escrita.
-  const app = leer('app.js');
-  const pedidos = [
-    ...[...app.matchAll(/\.src\s*=\s*[`'"]([^`'"$?]+)/g)].map(m => m[1]),
-    ...[...app.matchAll(/fetch\(\s*[`'"]([^`'"]+)[`'"]/g)].map(m => m[1])
-  ];
-  const recargar = /const ARCHIVOS_PAGINA = \[([^\]]*)\]/.exec(app);
-  assert.ok(recargar, 'app.js define ARCHIVOS_PAGINA');
-  pedidos.push(...[...recargar[1].matchAll(/'([^']*)'/g)].map(m => m[1]));
-  const deApp = propias(pedidos);
-  for (const u of ['disponibilidad.js', 'uso.js', 'index.html', 'styles.css', 'config.js', 'app.js']) {
-    assert.ok(deApp.includes(u), `app.js debería pedir ${u} (¿cambió la forma de cargarlo?)`);
-  }
-  for (const u of deApp) assert.ok(permitido(u), `${u} lo pide app.js y falta en la lista permitida`);
-  // config.js y styles.css no cargan archivos propios.
-  assert.ok(!/url\(\s*['"]?(?!data:|https?:)/.test(leer('styles.css')), 'styles.css no debe cargar archivos propios');
-  assert.ok(!/['"][\w./-]+\.(png|jpe?g|svg|js|css|json|html)['"]/.test(leer('config.js').replace(/https?:\/\/[^'"]+/g, '')),
-    'config.js no debe nombrar archivos propios');
-  // Nada de documentación, configuración, scripts ni ocultos.
-  for (const rel of LISTA_PERMITIDA) {
-    assert.ok(!rel.includes('/') && !rel.startsWith('.') && !rel.endsWith('.md'), rel);
-    assert.ok(!['firebase.json', '.firebaserc', '_config.yml'].includes(rel), rel);
-  }
-  assert.deepStrictEqual(archivosPublicables(RAIZ), [...LISTA_PERMITIDA].sort(), 'todos los archivos de la lista existen');
+test('solo se publica la página de respaldo, que lleva a VisorSIF y no carga nada', () => {
+  assert.deepStrictEqual(LISTA_PERMITIDA, ['index.html']);
+  assert.deepStrictEqual(archivosPublicables(RAIZ), LISTA_PERMITIDA, 'la página de respaldo existe');
+  for (const rel of ['config.js', 'disponibilidad.js', 'uso.js', 'app.js']) assert.ok(!permitido(rel), `${rel} ya no se publica`);
+  const html = leer(`${ORIGEN}/index.html`);
+  assert.ok(html.includes(`<a href="${NUEVA}">`), 'el enlace nuevo');
+  assert.ok(html.includes(`<meta http-equiv="refresh" content="0; url=${NUEVA}">`));
+  assert.strictEqual(html.match(/https?:\/\//g).length, 2, 'ninguna otra dirección');
+  assert.ok(!/<(script|link|img|iframe|style)\b|\bsrc=|url\(/.test(html), 'no carga nada');
+  assert.match(html, /<meta name="robots" content="noindex">/);
 });
 
 test('publicar/ se arma desde cero solo con la lista: deja por fuera credenciales, registros, documentación y ocultos', () => {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'publicar-'));
-  const crear = (rel, texto = 'x') => { fs.mkdirSync(path.dirname(path.join(tmp, rel)), { recursive: true }); fs.writeFileSync(path.join(tmp, rel), texto); };
-  for (const rel of [...LISTA_PERMITIDA, 'gha-creds-0123456789abcdef.json', 'publicacion.log', 'README.md',
+  const crear = (rel, texto = rel) => { fs.mkdirSync(path.dirname(path.join(tmp, rel)), { recursive: true }); fs.writeFileSync(path.join(tmp, rel), texto); };
+  for (const rel of [`${ORIGEN}/index.html`, `${ORIGEN}/otro.html`, ...PAGINA_ANTERIOR, 'gha-creds-0123456789abcdef.json', 'publicacion.log', 'README.md',
                      'docs/correo-anuncio.html', 'btn-centrado-1280.png', 'firebase.json', '.firebaserc', '_config.yml',
                      'scripts/hosting.js', 'scripts/actualizar-disponibilidad.js', '.git/config', '.github/workflows/w.yml',
                      '.oculto.js', 'github-pages/index.html']) crear(rel);
-  const esperado = [...LISTA_PERMITIDA].sort();
+  const esperado = ['index.html'];
   assert.deepStrictEqual(archivosPublicables(tmp), esperado);
   crear('publicar/sobrante-de-antes.json');
   assert.deepStrictEqual(prepararPublicacion(tmp), esperado);
   assert.deepStrictEqual(fs.readdirSync(path.join(tmp, 'publicar')).sort(), esperado, 'publicar/ se rehace desde cero');
-  // Un archivo de la lista que falta es un error: la aplicación saldría rota.
-  fs.rmSync(path.join(tmp, 'app.js'));
-  assert.throws(() => prepararPublicacion(tmp), /Faltan archivos de la lista permitida: app\.js/);
+  assert.strictEqual(fs.readFileSync(path.join(tmp, 'publicar', 'index.html'), 'utf8'), `${ORIGEN}/index.html`, 'sale la de respaldo, no la página anterior');
+  // Un archivo de la lista que falta es un error, aunque la página anterior siga en la raíz.
+  fs.rmSync(path.join(tmp, ORIGEN, 'index.html'));
+  assert.throws(() => prepararPublicacion(tmp), /Faltan archivos de la lista permitida: index\.html/);
   fs.rmSync(tmp, { recursive: true, force: true });
 });
 
@@ -205,36 +177,36 @@ function hostingConVersiones(archivos, enVivo) {
   ]);
 }
 
-test('revisar lo publicado: borra versiones viejas con archivos ajenos y no toca la actual', async () => {
-  const archivos = { [`${V}/actual`]: ['/index.html', '/app.js'], [`${V}/filtrada`]: ['/index.html', '/gha-creds-0a1b.json', '/publicacion.log'],
-                     [`${V}/vieja-buena`]: ['/index.html', '/styles.css'] };
+test('revisar lo publicado: borra versiones viejas con archivos ajenos, conserva las de la página anterior y no toca la actual', async () => {
+  const archivos = { [`${V}/actual`]: ['/index.html'], [`${V}/filtrada`]: ['/index.html', '/gha-creds-0a1b.json', '/publicacion.log'],
+                     [`${V}/vieja-buena`]: PAGINA_ANTERIOR.map(f => '/' + f) };
   const pedir = hostingConVersiones(archivos, { type: 'DEPLOY', version: { name: `${V}/actual` } });
-  const r = await revisarPublicado('t', 's', permitido, pedir);
+  const r = await revisarPublicado('t', 's', permitido, pedir, permitidoAntes);
   assert.strictEqual(r.actual, `${V}/actual`);
-  assert.strictEqual(r.publicados, 2);
+  assert.strictEqual(r.publicados, 1);
   assert.deepStrictEqual(r.ajenosActual, []);
   assert.deepStrictEqual(r.borradas, [{ version: `${V}/filtrada`, ajenos: ['gha-creds-0a1b.json', 'publicacion.log'] }]);
   assert.deepStrictEqual(r.revisadas.map(v => [v.version, v.archivos, v.ajenos]),
-    [[`${V}/filtrada`, 3, 2], [`${V}/vieja-buena`, 2, 0]]);
+    [[`${V}/filtrada`, 3, 2], [`${V}/vieja-buena`, 7, 0]]);
   const borrados = pedir.llamadas.filter(l => l.metodo === 'DELETE').map(l => l.url);
   assert.deepStrictEqual(borrados, [`https://firebasehosting.googleapis.com/v1beta1/${V}/filtrada`]);
 });
 
-test('revisar lo publicado: avisa si la versión que se sirve tiene un archivo ajeno', async () => {
-  const archivos = { [`${V}/v1`]: ['/index.html', '/README.md'] };
+test('revisar lo publicado: avisa si la versión que se sirve tiene un archivo ajeno, también uno de la página anterior', async () => {
+  const archivos = { [`${V}/v1`]: ['/index.html', '/README.md', '/disponibilidad.js'] };
   const pedir = hostingConVersiones(archivos, { type: 'DEPLOY', version: { name: `${V}/v1` } });
-  const r = await revisarPublicado('t', 's', permitido, pedir);
-  assert.deepStrictEqual(r.ajenosActual, ['README.md']);
+  const r = await revisarPublicado('t', 's', permitido, pedir, permitidoAntes);
+  assert.deepStrictEqual(r.ajenosActual, ['README.md', 'disponibilidad.js']);
   assert.ok(!pedir.llamadas.some(l => l.metodo === 'DELETE'), 'la versión que se sirve no se borra: se apaga el sitio');
 });
 
 test('revisar lo publicado: acepta los dos archivos que agrega Firebase Hosting y nada más bajo __/', async () => {
-  const archivos = { [`${V}/actual`]: ['/index.html', '/app.js', '/__/firebase/init.js', '/__/firebase/init.json'],
+  const archivos = { [`${V}/actual`]: ['/index.html', '/__/firebase/init.js', '/__/firebase/init.json'],
                      [`${V}/vieja`]: ['/index.html', '/__/firebase/init.js', '/__/firebase/init.json'],
                      [`${V}/rara`]: ['/index.html', '/__/firebase/otro.js'] };
   const pedir = hostingConVersiones(archivos, { type: 'DEPLOY', version: { name: `${V}/actual` } });
   const r = await revisarPublicado('t', 's', permitido, pedir);
-  assert.strictEqual(r.publicados, 4);
+  assert.strictEqual(r.publicados, 3);
   assert.deepStrictEqual(r.ajenosActual, [], 'la versión en vivo queda encendida');
   assert.deepStrictEqual(r.borradas, [{ version: `${V}/rara`, ajenos: ['__/firebase/otro.js'] }], 'la vieja buena se guarda para volver atrás');
 });
@@ -243,7 +215,7 @@ test('revisar lo publicado con el sitio apagado: revisa y limpia todas las versi
   const archivos = { [`${V}/nueva`]: ['/index.html', '/app.js'], [`${V}/filtrada`]: ['/index.html', '/gha-creds-0a1b.json'] };
   // Lo que está en vivo es la publicación de apagado: no hay versión que proteger.
   const pedir = hostingConVersiones(archivos, { type: 'SITE_DISABLE' });
-  const r = await revisarPublicado('t', 's', permitido, pedir);
+  const r = await revisarPublicado('t', 's', permitido, pedir, permitidoAntes);
   assert.strictEqual(r.actual, null);
   assert.deepStrictEqual(r.ajenosActual, []);
   assert.deepStrictEqual(r.borradas, [{ version: `${V}/filtrada`, ajenos: ['gha-creds-0a1b.json'] }]);
@@ -252,39 +224,50 @@ test('revisar lo publicado con el sitio apagado: revisa y limpia todas las versi
 
 /* ===== Verificación en la dirección publicada ===== */
 
-test('la verificación pide lo permitido y revisa que el resto del repositorio no se vea', () => {
-  const { publicas, ocultas } = rutasEsperadas(RAIZ);
-  assert.deepStrictEqual(publicas, ['', ...[...LISTA_PERMITIDA].sort()]);
-  assert.ok(!ocultas.some(permitido), 'nada de la lista permitida puede estar entre las ocultas');
-  for (const rel of ['README.md', 'docs/correo-anuncio.html', 'btn-centrado-1280.png', 'firebase.json', '.firebaserc',
+test('la verificación revisa la portada, la página anterior y todo lo demás del repositorio', () => {
+  const rutas = rutasEsperadas(RAIZ);
+  assert.strictEqual(rutas[0], '', 'la portada');
+  for (const rel of [...PAGINA_ANTERIOR, 'README.md', 'docs/correo-anuncio.html', 'btn-centrado-1280.png', 'firebase.json', '.firebaserc',
                      '.gitignore', '_config.yml', '.git/config', '.git/HEAD', 'publicacion.log', 'assets/css/style.css',
                      '.github/workflows/publicar-aplicacion.yml', '.github/workflows/disponibilidad.yml',
                      'scripts/actualizar-disponibilidad.js', 'scripts/publicar-disponibilidad.sh',
                      'scripts/hosting.js', 'scripts/comunes.js', 'scripts/token-google.js', 'scripts/preparar-publicacion.js',
                      'scripts/verificar-publicacion.js', 'scripts/test/publicacion.test.js', 'scripts/test/disponibilidad.test.js',
-                     'github-pages/index.html', 'github-pages/404.html']) {
-    assert.ok(ocultas.includes(rel), `${rel} debe revisarse como oculta`);
+                     'github-pages/index.html', 'github-pages/404.html', 'firebase-hosting/index.html']) {
+    assert.ok(rutas.includes(rel), `${rel} debe revisarse`);
   }
-  assert.ok(!ocultas.some(r => /^gha-creds-/.test(r)), 'el nombre de la credencial de Actions no se pide ni se registra');
-  assert.ok(!ocultas.some(r => r.startsWith('publicar/')));
+  assert.ok(!rutas.some(r => /^gha-creds-/.test(r)), 'el nombre de la credencial de Actions no se pide ni se registra');
+  assert.ok(!rutas.some(r => r.startsWith('publicar/')));
 });
 
-test('la verificación falla si algo oculto se ve o falta el encabezado sin caché', async () => {
-  const rutas = { publicas: ['', 'index.html'], ocultas: ['README.md', 'scripts/test/publicacion.test.js'] };
-  const bien = simulado([
-    [(u) => u.endsWith('.md') || u.includes('/scripts/'), respuesta(404, null)],
-    [() => true, respuesta(200, null, { 'cache-control': 'no-cache', 'x-content-type-options': 'nosniff' })]
-  ]);
-  let r = await verificar('https://sitio.web.app', rutas, bien);
+test('la verificación falla si algo no redirige a VisorSIF, se pierde la consulta o falta el encabezado sin caché', async () => {
+  const rutas = ['', 'README.md', 'scripts/test/publicacion.test.js'];
+  const kit = { 'cache-control': 'no-cache', 'x-content-type-options': 'nosniff' };
+  const revisar = (...reglas) => { const pedir = simulado(reglas); return verificar('https://sitio.web.app', rutas, pedir).then(r => ({ ...r, llamadas: pedir.llamadas })); };
+  // Como responde Firebase: un 301 al destino fijo, con la ?consulta de la dirección pedida.
+  const firebase = (u) => respuesta(301, null, { ...kit, location: NUEVA + new URL(u).search });
+  const todo = () => true;
+
+  let r = await revisar([todo, firebase]);
   assert.deepStrictEqual(r.fallas, []);
   assert.strictEqual(r.revisadas, 4);
-  assert.ok(bien.llamadas.some(l => l.url === 'https://sitio.web.app/scripts/test/publicacion.test.js'));
+  assert.deepStrictEqual(r.llamadas.map(l => l.url.replace('https://sitio.web.app', '')), ['/?a=1', '/', '/README.md', '/scripts/test/publicacion.test.js']);
 
-  const expuesto = simulado([[() => true, respuesta(200, null, {})]]);
-  r = await verificar('https://sitio.web.app', rutas, expuesto);
-  assert.ok(r.fallas.some(f => f.includes('README.md NO debería publicarse')));
-  assert.ok(r.fallas.some(f => f.includes('no-cache')));
-  assert.ok(r.fallas.some(f => f.includes('nosniff')));
+  // Un archivo que se ve.
+  r = await revisar([(u) => u.endsWith('.md'), respuesta(200, null, kit)], [todo, firebase]);
+  assert.deepStrictEqual(r.fallas, [`/README.md debería redirigir (301) a ${NUEVA} y respondió 200`]);
+  // El sitio apagado, una redirección temporal y otro destino.
+  for (const [estado, location] of [[404, ''], [302, NUEVA], [301, 'https://salas-piso9-med.web.app/']]) {
+    r = await revisar([todo, respuesta(estado, null, { ...kit, location })]);
+    assert.strictEqual(r.fallas.length, 4, `${estado} hacia ${location}`);
+  }
+  // La consulta del enlace viejo se pierde.
+  r = await revisar([todo, respuesta(301, null, { ...kit, location: NUEVA })]);
+  assert.deepStrictEqual(r.fallas, [`/?a=1 debería redirigir (301) a ${NUEVA}?a=1 y respondió 301 hacia ${NUEVA}`]);
+  // Sin los encabezados de firebase.json.
+  r = await revisar([todo, (u) => respuesta(301, null, { location: NUEVA + new URL(u).search })]);
+  assert.strictEqual(r.fallas.length, 2);
+  assert.ok(r.fallas.some(f => f.includes('no-cache')) && r.fallas.some(f => f.includes('nosniff')));
 });
 
 /* ===== Flujo «Publicar aplicación» ===== */
@@ -316,9 +299,11 @@ test('el flujo arma publicar/ antes de autenticarse y publica solo Hosting con v
   assert.match(flujo, /verificar-publicacion\.js "\$\{\{ steps\.publicar\.outputs\.url \}\}"/);
   assert.match(flujo, /workflow_dispatch:/);
   assert.match(flujo, /workflow_call:\n\s+secrets:\n\s+FIREBASE_SERVICE_ACCOUNT:\n\s+required: true/);
-  // Un cambio en cualquier archivo de la página vuelve a publicar.
+  // Un cambio en la redirección, en la página de respaldo o en los scripts vuelve a publicar; uno en
+  // la página anterior, que ya no se publica, no.
   const rutas = [...flujo.matchAll(/^ {6}- '([^']+)'$/gm)].map(m => m[1]);
-  for (const rel of [...LISTA_PERMITIDA, 'firebase.json', '.firebaserc', '.github/workflows/publicar-aplicacion.yml',
+  assert.ok(!rutas.some(permitidoAntes));
+  for (const rel of [...LISTA_PERMITIDA.map(f => `${ORIGEN}/${f}`), 'firebase.json', '.firebaserc', '.github/workflows/publicar-aplicacion.yml',
                      'scripts/preparar-publicacion.js', 'scripts/verificar-publicacion.js', 'scripts/hosting.js',
                      'scripts/token-google.js', 'scripts/comunes.js', 'scripts/test/publicacion.test.js']) {
     assert.ok(rutas.includes(rel), `${rel} debe disparar la publicación`);

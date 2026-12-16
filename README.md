@@ -1,16 +1,23 @@
 # Reserva_Salones_Infra
 
+> **La página vive en VisorSIF:**
+> https://ca-visorsif-frontend.happydesert-bc6f24d1.eastus2.azurecontainerapps.io/salas
+>
+> Desde el 15/12/2026 este repositorio ya no publica la página ni sus datos: solo hace que las
+> direcciones anteriores lleven a VisorSIF (ver "Direcciones anteriores"). VisorSIF lee los
+> calendarios por su cuenta, así que "Actualizar disponibilidad" está deshabilitado a propósito
+> y debe seguir así. Cambiar aquí `config.js` u otro archivo de la página ya no cambia lo que ve
+> la gente: eso se cambia en VisorSIF. Los formularios y los flujos de Power Automate siguen
+> siendo los mismos. Lo demás de este documento explica cómo funcionaba la página aquí.
+
 Página de disponibilidad y reserva de las cuatro salas de reunión del piso 9 del
 CAM La Alpujarra (Unidad Administrativa). Muestra las horas ya reservadas de cada
 sala y abre el formulario de Microsoft Forms que dispara el flujo de reservas del
 buzón sal9.
 
 Es una página estática sin librerías por CDN: se abre directo con `index.html`,
-también en la red institucional. Está publicada en Firebase Hosting:
-https://salas-piso9-med.web.app
-
-La dirección anterior, https://medellin015.github.io/Reserva_Salones_Infra/, solo muestra
-un botón hacia la nueva (ver "Dirección anterior").
+también en la red institucional. Hasta el 15/12/2026 se publicó en Firebase Hosting y, antes,
+en GitHub Pages.
 
 ## Estructura
 
@@ -19,19 +26,25 @@ un botón hacia la nueva (ver "Dirección anterior").
 | `index.html` | Contenido de la página: encabezado, calendario, pasos, reglas y contacto. |
 | `styles.css` | Estilos, variables del tema claro y oscuro y diseño responsive. |
 | `logo-alcaldia-medellin.png` | Logo de la Alcaldía del encabezado. Si no carga, el encabezado queda solo con el nombre de la página. |
-| `config.js` | **Lo único que hay que editar**: enlace del formulario, horario de reservas, almuerzo (para los indicadores), contacto, mínimo de personas por reserva, salas (aforo, si está activa y enlace de su calendario), salas que se piden juntas y los enlaces rellenados de Forms (pedir y cancelar). |
+| `config.js` | **Lo único que había que editar** (hoy, en VisorSIF): enlace del formulario, horario de reservas, almuerzo (para los indicadores), contacto, mínimo de personas por reserva, salas (aforo, si está activa y enlace de su calendario), salas que se piden juntas y los enlaces rellenados de Forms (pedir y cancelar). |
 | `app.js` | Pinta el calendario (la semana o el mes completo, con el botón de meses) y la pestaña de indicadores, maneja el tema claro/oscuro y el botón Copiar correo. |
 | `disponibilidad.js` | Horas ocupadas de cada sala. **Lo genera la tarea programada; no se edita a mano.** |
 | `uso.js` | Historial de lo reservado cada día en cada sala, para la pestaña de indicadores. **Lo genera la tarea programada; no se edita a mano.** |
 | `scripts/actualizar-disponibilidad.js` | Lee los calendarios publicados (ICS) y escribe `disponibilidad.js`. |
 | `scripts/publicar-disponibilidad.sh` | Corre el script anterior y hace commit de `disponibilidad.js` y `uso.js` si cambiaron. |
-| `.github/workflows/disponibilidad.yml` | Tarea programada de GitHub que corre ese script. |
-| `.github/workflows/apagar-encender.yml` | Apaga o enciende la página a mano, desde la pestaña Actions (ver "Apagar la página por un momento"). |
+| `.github/workflows/disponibilidad.yml` | Tarea programada de GitHub que corre ese script. Deshabilitada desde el 15/12/2026. |
+| `.github/workflows/publicar-aplicacion.yml` | Publica en Firebase Hosting la redirección a VisorSIF y la verifica. |
+| `.github/workflows/apagar-encender.yml` | Apaga a mano la dirección de Firebase, desde la pestaña Actions (ver "Apagar la dirección de Firebase"). |
+| `firebase.json` | Lleva a VisorSIF cualquier ruta de la dirección de Firebase. |
+| `firebase-hosting/` | Lo único que se publica en Firebase: una página de respaldo con el enlace nuevo. |
 | `docs/correo-anuncio.html` | Correo que anuncia la página, con formato. No hace parte de la página: se abre en el navegador, se copia todo y se pega en un mensaje nuevo de Outlook. |
 | `github-pages/` | Página de la dirección anterior (GitHub Pages): solo un botón hacia la nueva. Sale en la raíz y como `404.html`. |
 | `_config.yml` | Lo que GitHub Pages deja por fuera: toda la página, sus datos, la documentación y los scripts. |
 
 ## Cómo se actualiza la disponibilidad
+
+**Así funcionaba hasta el 15/12/2026. La tarea está deshabilitada a propósito: no la reactive.**
+VisorSIF lee los mismos calendarios desde su servidor, con una copia de un minuto.
 
 Los calendarios de las salas están publicados desde el buzón sal9 con el nivel "Puede
 ver títulos y ubicaciones" (ver "Qué muestra el detalle de una reserva"). Como Outlook
@@ -137,8 +150,8 @@ Al cambiar `MESES`, la página no necesita cambios: la lista de meses sale de lo
 ## Indicadores de uso
 
 La pestaña "Indicadores" (al lado de "Calendario"; también se abre con
-https://salas-piso9-med.web.app/#indicadores) resume cuánto se usa
-cada sala en el mes elegido y mes a mes:
+https://ca-visorsif-frontend.happydesert-bc6f24d1.eastus2.azurecontainerapps.io/salas#indicadores)
+resume cuánto se usa cada sala en el mes elegido y mes a mes:
 
 - Cifras del mes: horas reservadas sobre las disponibles, ocupación, lo que quedó disponible
   (100 % menos la ocupación, con las horas libres de todas las salas), número de reservas (y
@@ -421,43 +434,47 @@ pasos sirven para publicar el de una sala nueva o para volver a publicar alguno.
 Si una sala activa no tiene enlace, su columna del calendario va rayada y la lista de salas
 dice "calendario pendiente".
 
-## Dirección anterior
+## Direcciones anteriores
 
-Hasta el 09/11/2026 la página se publicaba en GitHub Pages, en
-https://medellin015.github.io/Reserva_Salones_Infra/. Esa dirección ahora solo muestra una
-tarjeta con el logo, el nombre de la página y el botón "Ir a la nueva dirección", con los
-colores de la página y el tema claro u oscuro que la persona tenía elegido (`github-pages/`).
-La misma tarjeta sale en cualquier ruta vieja (como `404.html`), y el botón lleva al mismo
-lugar en la dirección nueva, con su `?consulta` y su `#ancla`: un enlace viejo con
-`#indicadores` abre los indicadores en la dirección nueva.
+Las dos direcciones en que se publicó la página llevan a VisorSIF, al mismo lugar: un enlace
+viejo conserva su `?consulta` y su `#ancla`, y con `#indicadores` abre los indicadores.
 
-GitHub Pages ya no publica la página ni sus datos: `_config.yml` los excluye y deja solo la
-tarjeta y el logo que usa. Firebase Hosting no publica `github-pages/`, porque no está en la
-lista permitida, y la verificación de "Publicar aplicación" lo comprueba.
+- **https://salas-piso9-med.web.app** (Firebase Hosting, hasta el 15/12/2026) redirige sola, con
+  un 301 desde cualquier ruta (`redirects` de `firebase.json`). Ya no tiene la página ni sus
+  datos, solo una de respaldo (`firebase-hosting/`) por si esa regla llegara a faltar. La
+  publica "Publicar aplicación", que luego verifica que todas las rutas lleven a VisorSIF.
+- **https://medellin015.github.io/Reserva_Salones_Infra/** (GitHub Pages, hasta el 09/11/2026)
+  muestra una tarjeta con el logo, el nombre de la página y el botón "Ir a la nueva dirección",
+  con los colores de la página y el tema claro u oscuro que la persona tenía elegido
+  (`github-pages/`). La misma tarjeta sale en cualquier ruta vieja (como `404.html`). A esta
+  dirección enlaza el correo de anuncio. `_config.yml` excluye la página y sus datos, y deja
+  solo la tarjeta y el logo que usa.
 
-## Apagar la página por un momento
+Si cambia la dirección de VisorSIF, hay que escribir la nueva en `firebase.json`,
+`firebase-hosting/index.html`, `github-pages/index.html`, `github-pages/404.html` y la constante
+`NUEVA` de `scripts/test/publicacion.test.js`, y corregirla en este README. Las pruebas comprueban
+que las cinco primeras coincidan.
 
-Para apagar la dirección https://salas-piso9-med.web.app y volver a encenderla:
+## Apagar la dirección de Firebase
+
+Para que https://salas-piso9-med.web.app deje de llevar a VisorSIF:
 
 1. En GitHub, pestaña Actions → "Apagar o encender la página" → "Run workflow".
-2. En "¿Qué hacer con la página?" elija `apagar` o `encender`. Al apagar puede escribir un
-   motivo, que queda en el historial de Firebase Hosting.
+2. En "¿Qué hacer con la página?" elija `apagar`. Puede escribir un motivo, que queda en el
+   historial de Firebase Hosting.
 3. Pulse "Run workflow". Tarda uno o dos minutos y el resumen de la ejecución dice cómo quedó.
 
-Al apagar, el flujo pausa "Actualizar disponibilidad", porque cada vez que sube datos nuevos
-vuelve a publicar la página y la encendería. Espera a que terminen las ejecuciones que iban en
-curso y publica en Firebase Hosting una versión de apagado (`scripts/hosting.js apagar`):
-quien abra la dirección, también desde el botón de la dirección anterior, ve el aviso de
-Firebase de que el sitio no existe. El formulario, los flujos de Power Automate y los correos
-siguen funcionando; solo deja de verse la página.
+El flujo deja pausado "Actualizar disponibilidad" y publica en Firebase Hosting una versión de
+apagado (`scripts/hosting.js apagar`): quien abra la dirección ve el aviso de Firebase de que
+el sitio no existe. La página de VisorSIF, la tarjeta de GitHub Pages, el formulario, los flujos
+de Power Automate y los correos siguen funcionando.
 
-Al encender, reanuda "Actualizar disponibilidad", vuelve a publicar la página con "Publicar
-aplicación" y corre una lectura para poner los datos al día. Mientras estuvo apagada no se
-leyeron los calendarios; la primera lectura recupera lo que falte, también en el historial de
-los indicadores, para los días que Outlook todavía publica.
+Para que vuelva a llevar a VisorSIF, corra "Publicar aplicación" (Actions → "Run workflow").
+**No use `encender`**: además de publicar, reactiva "Actualizar disponibilidad", que está
+deshabilitado a propósito. Esa opción solo sirve si algún día se vuelve a la página anterior.
 
-Mientras está apagada, un cambio en los archivos de la página que llegue a main la vuelve a
-publicar.
+Mientras está apagada, un cambio en la configuración de Firebase o en los scripts de publicación
+que llegue a main la vuelve a publicar.
 
 ## Actualizar los flujos de Power Automate
 

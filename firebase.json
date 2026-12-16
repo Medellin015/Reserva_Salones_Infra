@@ -9,6 +9,13 @@
       "**/node_modules/**",
       "**/*.md"
     ],
+    "redirects": [
+      {
+        "source": "**",
+        "destination": "https://ca-visorsif-frontend.happydesert-bc6f24d1.eastus2.azurecontainerapps.io/salas",
+        "type": 301
+      }
+    ],
     "headers": [
       {
         "source": "**",
